@@ -15,12 +15,106 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #111827;
       overflow: hidden;
+      background: #f3f4f6;
     }
+
+    /* Top navigation tabs */
+    .tab-bar {
+      position: relative;
+      z-index: 1200;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .tab-brand {
+      font-size: 13px;
+      font-weight: 700;
+      color: #065f46;
+      margin-right: 8px;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    /* Homepage view */
+    #homeView {
+      display: none;
+      height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 20px;
+    }
+    #homeView.active { display: block; }
+    .home-intro { max-width: 1160px; margin: 0 auto 18px; }
+    .home-intro h1 { margin: 0 0 6px; font-size: 22px; }
+    .home-intro p { margin: 0; font-size: 13px; color: #4b5563; }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .map-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .map-card:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    .preview-map {
+      height: 190px;
+      width: 100%;
+      position: relative;
+    }
+    .map-click-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 500;
+      background: transparent;
+      cursor: pointer;
+    }
+    .map-card-body { padding: 14px 16px; }
+    .map-card-body h2 { margin: 0 0 6px; font-size: 16px; }
+    .map-card-body p { margin: 0 0 10px; font-size: 13px; color: #4b5563; line-height: 1.45; }
+    .card-cta { font-size: 12px; font-weight: 700; color: #047857; }
+
+    /* Map workspace view */
+    #mapWorkspace {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 48px);
+    }
+    #mapWorkspace.active { display: block; }
     #map {
       width: 100%;
-      height: 100vh;
+      height: 100%;
       z-index: 1;
     }
+
     .ui-card {
       position: absolute;
       z-index: 1000;
@@ -30,12 +124,26 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
       padding: 12px 14px;
     }
-    .header-card { top: 14px; left: 14px; width: 380px; max-width: calc(100vw - 28px); }
+    .header-card { top: 14px; left: 14px; width: 320px; max-width: calc(100vw - 28px); }
     .header-card h1 { margin: 0; font-size: 15px; }
-    .header-card p { margin: 4px 0 0; font-size: 12px; color: #6b7280; }
 
-    .layers-card { top: 14px; right: 14px; width: 250px; }
+    .layers-card { top: 14px; right: 14px; width: 275px; }
     .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #4b5563; margin-bottom: 8px; }
+    .basemap-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #f9fafb;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .basemap-toggle input { margin: 0; cursor: pointer; }
+
     .layer-btn {
       display: block;
       width: 100%;
@@ -51,8 +159,8 @@
     }
     .layer-btn.active { border-color: #10b981; background: #f0fdf4; color: #065f46; }
 
-    .draw-card { top: 215px; right: 14px; width: 250px; }
-    .draw-row { display: flex; gap: 6px; }
+    .draw-card { top: 282px; right: 14px; width: 275px; }
+    .draw-row { display: flex; gap: 6px; flex-wrap: wrap; }
     select, button.action-btn {
       padding: 6px 8px;
       border: 1px solid #d1d5db;
@@ -61,101 +169,367 @@
       background: #fff;
       cursor: pointer;
     }
-    select { flex: 1; }
+    select { flex: 1; min-width: 125px; }
+    button.action-btn:hover { background: #f9fafb; }
+    button.danger-btn {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: #991b1b;
+      font-weight: 600;
+    }
+    button.danger-btn:hover { background: #fee2e2; }
     .hint { margin: 8px 0 0; font-size: 11px; color: #6b7280; }
+    .click-carbon-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #065f46;
+    }
     .area-out { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #047857; }
-
-    .detail-card { bottom: 16px; left: 14px; width: 320px; max-width: calc(100vw - 28px); }
-    .detail-card h2 { margin: 0 0 8px; font-size: 15px; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
-    .stat-box { background: #f9fafb; border-radius: 8px; padding: 8px; }
-    .stat-box span { display: block; font-size: 11px; color: #6b7280; }
+    .poly-carbon-out { margin: 4px 0 0; font-size: 11px; font-weight: 600; color: #065f46; }
+    .poly-plots-out { margin: 3px 0 0; font-size: 11px; color: #1e3a8a; font-weight: 600; }
+    .saved-count { margin: 4px 0 0; font-size: 11px; color: #374151; }
   </style>
 </head>
 <body>
-  <div class="ui-card header-card">
-    <h1>Capital Greenspace — Edinburgh</h1>
-    <p>1M Trees Target: 412,850 / 1,000,000 (41.3%)</p>
-  </div>
+  <nav class="tab-bar" role="tablist">
+    <span class="tab-brand">Capital Greenspace</span>
+    <button class="tab-btn active" data-tab="home" onclick="openTab('home')">Home</button>
+    <button class="tab-btn" data-tab="carbon" onclick="openTab('carbon')">Planting Zones</button>
+    <button class="tab-btn" data-tab="deprivation" onclick="openTab('deprivation')">Deprivation</button>
+    <button class="tab-btn" data-tab="planting" onclick="openTab('planting')">Carbon Stock</button>
+  </nav>
 
-  <div class="ui-card layers-card">
-    <div class="card-title">Map Layers (21 Study Sites)</div>
-    <button class="layer-btn active" onclick="setLayerMode('zoning', this)">Base Zoning View</button>
-    <button class="layer-btn" onclick="setLayerMode('carbon', this)">Current Carbon Stock (tC)</button>
-    <button class="layer-btn" onclick="setLayerMode('deprivation', this)">Environmental Deprivation</button>
-    <button class="layer-btn" onclick="setLayerMode('planting', this)">Proposed Planting Zones</button>
-  </div>
-
-  <div class="ui-card draw-card">
-    <div class="card-title">Draw & Measure Polygon</div>
-    <div class="draw-row">
-      <select id="drawType">
-        <option value="None">None (Pan)</option>
-        <option value="Point">Point</option>
-        <option value="LineString">LineString</option>
-        <option value="Polygon">Polygon</option>
-      </select>
-      <button class="action-btn" type="button" id="undoBtn">Undo</button>
+  <!-- Homepage with 3 clickable map previews -->
+  <section id="homeView" class="active">
+    <div class="home-intro">
+      <h1>Capital Greenspace — Edinburgh</h1>
+      <p>Click any map card to open its interactive tab.</p>
     </div>
-    <p class="hint" id="drawHint">Click vertices to draw; double-click to finish.</p>
-    <p class="area-out" id="areaOut">Planar Area: —</p>
-  </div>
 
-  <div class="ui-card detail-card" id="detailCard">
-    <h2 id="siteName">Sighthill & Calders Green Corridor</h2>
-    <div class="stats">
-      <div class="stat-box"><span>Current Trees</span><strong>31,400</strong></div>
-      <div class="stat-box"><span>Carbon Stock</span><strong>4,890 tC</strong></div>
-      <div class="stat-box"><span>CO₂ Sequestration</span><strong>17,946 tCO₂</strong></div>
-      <div class="stat-box"><span>Deprivation</span><strong>95th Percentile</strong></div>
+    <div class="map-grid">
+      <article class="map-card" onclick="openTab('carbon')">
+        <div class="preview-map" id="preview-carbon">
+          <div class="map-click-shield" aria-hidden="true"></div>
+        </div>
+        <div class="map-card-body">
+          <h2>Proposed Planting Zones (tC)</h2>
+          <p>Explore priority corridors and candidate tree planting zones across Edinburgh.</p>
+          <span class="card-cta">Open Planting Zones tab →</span>
+        </div>
+      </article>
+
+      <article class="map-card" onclick="openTab('deprivation')">
+        <div class="preview-map" id="preview-deprivation">
+          <div class="map-click-shield" aria-hidden="true"></div>
+        </div>
+        <div class="map-card-body">
+          <h2>Environmental Deprivation</h2>
+          <p>Inspect neighbourhood deprivation rankings, canopy coverage, and greenspace access.</p>
+          <span class="card-cta">Open Deprivation tab →</span>
+        </div>
+      </article>
+
+      <article class="map-card" onclick="openTab('planting')">
+        <div class="preview-map" id="preview-planting">
+          <div class="map-click-shield" aria-hidden="true"></div>
+        </div>
+        <div class="map-card-body">
+          <h2>Carbon Stock & Plots</h2>
+          <p>Query above-ground carbon raster pixels, draw polygons, and compare 17 field plots.</p>
+          <span class="card-cta">Open Carbon Stock tab →</span>
+        </div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <div id="map"></div>
+  <!-- Main Map Workspace -->
+  <section id="mapWorkspace">
+    <div class="ui-card header-card">
+      <h1>Capital Greenspace — Edinburgh</h1>
+    </div>
+
+    <div class="ui-card layers-card">
+      <div class="card-title">Base Map & Layers (21 Study Sites)</div>
+      <label class="basemap-toggle">
+        <input type="checkbox" id="osmToggle" checked onchange="toggleOsmLayer(this.checked)" />
+        <span>OpenStreetMap Street Map</span>
+      </label>
+      <button class="layer-btn active" data-mode="zoning" onclick="setLayerMode('zoning', this)">Home</button>
+      <button class="layer-btn" data-mode="carbon" onclick="setLayerMode('carbon', this)">Proposed Planting Zones (tC)</button>
+      <button class="layer-btn" data-mode="deprivation" onclick="setLayerMode('deprivation', this)">Environmental Deprivation</button>
+      <button class="layer-btn" data-mode="planting" onclick="setLayerMode('planting', this)">Carbon Stock</button>
+    </div>
+
+    <div class="ui-card draw-card">
+      <div class="card-title">Draw & Measure Polygon</div>
+      <div class="draw-row">
+        <select id="drawType">
+          <option value="None">None (Pan / Click Query)</option>
+          <option value="Point">Point</option>
+          <option value="LineString">LineString</option>
+          <option value="Polygon">Polygon</option>
+          <option value="Delete">Delete Polygon (Click)</option>
+        </select>
+        <button class="action-btn" type="button" id="finishBtn">Finish</button>
+        <button class="action-btn" type="button" id="undoBtn">Undo</button>
+        <button class="action-btn danger-btn" type="button" id="clearAllBtn">Clear All Drawn</button>
+      </div>
+      <p class="hint" id="drawHint">Click map to query carbon; draw a polygon to sum plots; click a saved polygon in Delete mode or use Clear All Drawn.</p>
+      <div class="click-carbon-banner" id="clickCarbonReadout">
+        Click any point on the map to inspect <strong>AGC_20m_2m.tif</strong> and nearest field plot carbon stock.
+      </div>
+      <p class="area-out" id="areaOut">Planar Area: —</p>
+      <p class="poly-carbon-out" id="polyCarbonOut">Polygon AGC: —</p>
+      <p class="poly-plots-out" id="polyPlotsOut">Field Plots in Polygon: —</p>
+      <p class="saved-count" id="savedCount">Saved Polygons: 0</p>
+    </div>
+
+    <div id="map"></div>
+  </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/proj4@2.11.0/dist/proj4.js"></script>
+  <script src="https://unpkg.com/georaster"></script>
+  <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
   <script>
-    const map = L.map('map').setView([55.9265, -3.2835], 13);
+    const BNG_PROJ = '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +towgs84=446.448,-125.157,542.06,0.15,0.247,0.842,-20.489 +units=m +no_defs';
+    if (typeof proj4 !== 'undefined' && !proj4.defs('EPSG:27700')) {
+      proj4.defs('EPSG:27700', BNG_PROJ);
+    }
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const map = L.map('map', { doubleClickZoom: true }).setView([55.9265, -3.2835], 13);
+
+    const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '© OpenStreetMap contributors'
     }).addTo(map);
 
-    // 17 ground plots
-    const groundPlotsData = [
-      { id: 1,  biomass: 83134.15,  lat: 55.924954, lon: -3.149764 },
-      { id: 2,  biomass: 200081.79, lat: 55.924274, lon: -3.149615 },
-      { id: 3,  biomass: 235879.56, lat: 55.924028, lon: -3.149833 },
-      { id: 4,  biomass: 168636.97, lat: 55.923570, lon: -3.149518 },
-      { id: 5,  biomass: 114423.82, lat: 55.925661, lon: -3.145731 },
-      { id: 6,  biomass: 468002.60, lat: 55.924190, lon: -3.138782 },
-      { id: 7,  biomass: 142059.87, lat: 55.953349, lon: -3.213182 },
-      { id: 8,  biomass: 110296.04, lat: 55.952322, lon: -3.223615 },
-      { id: 9,  biomass: 234610.55, lat: 55.959853, lon: -3.277249 },
-      { id: 10, biomass: 357246.12, lat: 55.956837, lon: -3.275801 },
-      { id: 11, biomass: 167557.03, lat: 55.947241, lon: -3.149330 },
-      { id: 12, biomass: 201797.05, lat: 55.948250, lon: -3.148897 },
-      { id: 13, biomass: 142540.56, lat: 55.945052, lon: -3.147932 },
-      { id: 14, biomass: 260581.23, lat: 55.937158, lon: -3.120522 },
-      { id: 15, biomass: 129348.56, lat: 55.937367, lon: -3.116822 },
-      { id: 16, biomass: 121949.90, lat: 55.937661, lon: -3.116347 },
-      { id: 17, biomass: 152335.60, lat: 55.932874, lon: -3.114247 }
-    ];
+    function toggleOsmLayer(visible) {
+      if (visible) {
+        if (!map.hasLayer(osmLayer)) osmLayer.addTo(map);
+      } else if (map.hasLayer(osmLayer)) {
+        map.removeLayer(osmLayer);
+      }
+    }
 
-    groundPlotsData.forEach(pt => {
-      L.circleMarker([pt.lat, pt.lon], {
-        radius: 6,
-        color: '#1e3a8a',
-        weight: 2,
-        fillColor: '#3b82f6',
-        fillOpacity: 0.85
-      })
-        .bindPopup(`<strong>Field Plot #${pt.id}</strong><br>Biomass: ${pt.biomass.toLocaleString()} kg/ha`)
-        .addTo(map);
-    });
+    // 17 ground-truth field plots GeoJSON kept in memory (not rendered as point markers on the map)
+    const plotCarbonGeoJson = {
+      "type": "FeatureCollection",
+      "features": [
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.14976420425885, 55.924954366215] }, "properties": { "plot_id": "1", "carbon_kg_c": 1227.516028, "x_coord": 328250.93, "y_coord": 670805.89 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1496152268837867, 55.92427394023038] }, "properties": { "plot_id": "2", "carbon_kg_c": 2954.304778, "x_coord": 328258.98, "y_coord": 670730.01 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1498332715588973, 55.924028039229796] }, "properties": { "plot_id": "3", "carbon_kg_c": 3482.876258, "x_coord": 328244.9, "y_coord": 670702.87 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.149517721666803, 55.92356976124133] }, "properties": { "plot_id": "4", "carbon_kg_c": 2490.006688, "x_coord": 328263.77, "y_coord": 670651.54 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1457306898980963, 55.9256607438783] }, "properties": { "plot_id": "5", "carbon_kg_c": 1689.523229, "x_coord": 328504.27, "y_coord": 670880.32 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.138781538984965, 55.924189942342835] }, "properties": { "plot_id": "6", "carbon_kg_c": 6910.285556, "x_coord": 328935.79, "y_coord": 670709.46 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.2131824392805513, 55.95334906193943] }, "properties": { "plot_id": "7", "carbon_kg_c": 2097.582908, "x_coord": 324343.66, "y_coord": 674033.65 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.2236153652038473, 55.952322087939244] }, "properties": { "plot_id": "8", "carbon_kg_c": 1628.574638, "x_coord": 323690.21, "y_coord": 673930.84 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.27724923009408, 55.95985262027285] }, "properties": { "plot_id": "9", "carbon_kg_c": 3464.138627, "x_coord": 320356.75, "y_coord": 674829.49 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.275801084872729, 55.95683652125657] }, "properties": { "plot_id": "10", "carbon_kg_c": 5274.912337, "x_coord": 320440.96, "y_coord": 674492.16 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.149329736459457, 55.947241154007294] }, "properties": { "plot_id": "11", "carbon_kg_c": 2474.060949, "x_coord": 328319.31, "y_coord": 673285.76 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.148897163874134, 55.94824993931833] }, "properties": { "plot_id": "12", "carbon_kg_c": 2979.631454, "x_coord": 328348.19, "y_coord": 673397.58 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1479322052258674, 55.94505194566414] }, "properties": { "plot_id": "13", "carbon_kg_c": 2104.680494, "x_coord": 328402.54, "y_coord": 673040.67 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1205216120382016, 55.93715779087854] }, "properties": { "plot_id": "14", "carbon_kg_c": 3847.608321, "x_coord": 330100.19, "y_coord": 672134.03 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1168222776120134, 55.937366872532884] }, "properties": { "plot_id": "15", "carbon_kg_c": 1909.894329, "x_coord": 330331.65, "y_coord": 672153.56 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.1163474328802865, 55.93766086634669] }, "properties": { "plot_id": "16", "carbon_kg_c": 1800.64951, "x_coord": 330361.84, "y_coord": 672185.8 } },
+        { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-3.114247471453169, 55.93287412643016] }, "properties": { "plot_id": "17", "carbon_kg_c": 2249.309113, "x_coord": 330484.43, "y_coord": 671650.96 } }
+      ]
+    };
 
-    // Sample study site polygon
+    function findNearestFieldPlot(latlng) {
+      let best = null;
+      let bestDistM = Infinity;
+      for (const f of plotCarbonGeoJson.features) {
+        const [lon, lat] = f.geometry.coordinates;
+        const distM = map.distance(latlng, L.latLng(lat, lon));
+        if (distM < bestDistM) {
+          bestDistM = distM;
+          best = f.properties;
+        }
+      }
+      return best ? { ...best, distanceM: bestDistM } : null;
+    }
+
+    function pointInPolygonRing(lng, lat, ring) {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], yi = ring[i][1];
+        const xj = ring[j][0], yj = ring[j][1];
+        const intersect = ((yi > lat) !== (yj > lat)) &&
+          (lng < ((xj - xi) * (lat - yi)) / ((yj - yi) || 1e-12) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function summarizeFieldPlotsInPolygon(latLngs) {
+      if (!latLngs || latLngs.length < 3) return { count: 0, totalKgC: 0, meanKgC: 0, plots: [] };
+      const ring = latLngs.map(ll => [ll.lng, ll.lat]);
+      const matched = [];
+      for (const f of plotCarbonGeoJson.features) {
+        const [lon, lat] = f.geometry.coordinates;
+        if (pointInPolygonRing(lon, lat, ring)) {
+          matched.push(f.properties);
+        }
+      }
+      const totalKgC = matched.reduce((acc, p) => acc + (Number(p.carbon_kg_c) || 0), 0);
+      const meanKgC = matched.length ? totalKgC / matched.length : 0;
+      return { count: matched.length, totalKgC, meanKgC, plots: matched };
+    }
+
+    // Environmental Deprivation GeoJSON layer (populated from FastAPI endpoint)
+    let deprivationGeoJsonLayer = null;
+
+    function getDeprivationStyle(depClass) {
+      if (depClass === 'High') return { color: '#7f1d1d', fillColor: '#ef4444', fillOpacity: 0.55, weight: 1.5 };
+      if (depClass === 'Middle') return { color: '#92400e', fillColor: '#f59e0b', fillOpacity: 0.45, weight: 1.5 };
+      return { color: '#065f46', fillColor: '#34d399', fillOpacity: 0.35, weight: 1.5 };
+    }
+
+    async function loadDeprivationGeoJson() {
+      if (deprivationGeoJsonLayer) return deprivationGeoJsonLayer;
+      try {
+        const res = await fetch('/api/greenspaces/deprivation/geojson');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const gj = await res.json();
+        deprivationGeoJsonLayer = L.geoJSON(gj, {
+          style: f => getDeprivationStyle((f.properties || {}).dep_class),
+          onEachFeature: (f, layer) => {
+            const p = f.properties || {};
+            layer.bindPopup(
+              `<strong>${p.zone_name || p.zone_code}</strong><br>` +
+              `Deprivation Class: <strong>${p.dep_class ?? 'N/A'}</strong><br>` +
+              `Index Score: ${Number.isFinite(Number(p.index_score)) ? Number(p.index_score).toFixed(3) : 'N/A'}<br>` +
+              `Canopy: ${Number.isFinite(Number(p.canopy_pct)) ? Number(p.canopy_pct).toFixed(1) + '%' : 'N/A'}<br>` +
+              `Walk Distance: ${Number.isFinite(Number(p.walk_m)) ? Number(p.walk_m).toFixed(0) + ' m' : 'N/A'}`
+            );
+          }
+        });
+        return deprivationGeoJsonLayer;
+      } catch (err) {
+        console.warn('Deprivation GeoJSON not loaded yet:', err);
+        return null;
+      }
+    }
+
+    let agcLayer = null;
+    let agcGeoraster = null;
+
+    function makeAgcColorFn(minVal, maxVal, noDataVal) {
+      const span = (maxVal - minVal) || 1;
+      return values => {
+        const val = values[0];
+        if (
+          val === null ||
+          val === undefined ||
+          Number.isNaN(val) ||
+          (noDataVal !== null && noDataVal !== undefined && val === noDataVal)
+        ) {
+          return null;
+        }
+        const t = Math.max(0, Math.min(1, (val - minVal) / span));
+        const r = Math.round(167 - t * 161);
+        const g = Math.round(243 - t * 148);
+        const b = Math.round(208 - t * 138);
+        return `rgba(${r}, ${g}, ${b}, 0.75)`;
+      };
+    }
+
+    async function loadAgcRaster() {
+      try {
+        const response = await fetch('../AGC_20m_2m.tif');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const arrayBuffer = await response.arrayBuffer();
+        const georaster = await parseGeoraster(arrayBuffer);
+        agcGeoraster = georaster;
+
+        const minVal = Array.isArray(georaster.mins) ? georaster.mins[0] : 0;
+        const maxVal = Array.isArray(georaster.maxs) ? georaster.maxs[0] : 1;
+        const noDataVal = georaster.noDataValue ?? -9999;
+        const projCode = georaster.projection || 27700;
+
+        agcLayer = new GeoRasterLayer({
+          georaster,
+          projection: projCode,
+          opacity: 0.75,
+          resolution: 64,
+          pixelValuesToColorFn: makeAgcColorFn(minVal, maxVal, noDataVal)
+        });
+      } catch (err) {
+        console.warn('Could not load AGC_20m_2m.tif:', err);
+      }
+    }
+
+    loadAgcRaster();
+
+    function sampleAgcAtLatLng(latlng) {
+      if (!agcGeoraster || typeof proj4 === 'undefined') return null;
+      const [bngX, bngY] = proj4('EPSG:4326', 'EPSG:27700', [latlng.lng, latlng.lat]);
+      const { xmin, ymax, pixelWidth, pixelHeight, width, height, values, noDataValue } = agcGeoraster;
+      const col = Math.floor((bngX - xmin) / pixelWidth);
+      const row = Math.floor((ymax - bngY) / Math.abs(pixelHeight));
+      if (row < 0 || row >= height || col < 0 || col >= width) return null;
+      const raw = values?.[0]?.[row]?.[col];
+      if (
+        raw === null ||
+        raw === undefined ||
+        Number.isNaN(raw) ||
+        (noDataValue !== null && noDataValue !== undefined && raw === noDataValue)
+      ) {
+        return null;
+      }
+      return { value: Number(raw), bngX, bngY, row, col };
+    }
+
+    function summarizeAgcInPolygon(latLngs) {
+      if (!agcGeoraster || typeof proj4 === 'undefined' || !latLngs || latLngs.length < 3) return null;
+      const bngPts = latLngs.map(ll => proj4('EPSG:4326', 'EPSG:27700', [ll.lng, ll.lat]));
+      const xs = bngPts.map(p => p[0]);
+      const ys = bngPts.map(p => p[1]);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+
+      const { xmin, ymax, pixelWidth, pixelHeight, width, height, values, noDataValue } = agcGeoraster;
+      const cStart = Math.max(0, Math.floor((minX - xmin) / pixelWidth));
+      const cEnd = Math.min(width - 1, Math.floor((maxX - xmin) / pixelWidth));
+      const rStart = Math.max(0, Math.floor((ymax - maxY) / Math.abs(pixelHeight)));
+      const rEnd = Math.min(height - 1, Math.floor((ymax - minY) / Math.abs(pixelHeight)));
+
+      if (cStart > cEnd || rStart > rEnd) return null;
+
+      let count = 0;
+      let sum = 0;
+      let maxVal = -Infinity;
+
+      for (let r = rStart; r <= rEnd; r++) {
+        for (let c = cStart; c <= cEnd; c++) {
+          const val = values?.[0]?.[r]?.[c];
+          if (
+            val === null ||
+            val === undefined ||
+            Number.isNaN(val) ||
+            (noDataValue !== null && noDataValue !== undefined && val === noDataValue)
+          ) {
+            continue;
+          }
+          const num = Number(val);
+          count += 1;
+          sum += num;
+          if (num > maxVal) maxVal = num;
+        }
+      }
+
+      if (!count) return null;
+      return { count, mean: sum / count, max: maxVal };
+    }
+
+    // Study site polygon connecting site geometry with AGC_20m_2m.tif and field plots
     const siteCoords = [
       [55.9295, -3.2920],
       [55.9302, -3.2760],
@@ -172,15 +546,97 @@
 
     const sitePolygon = L.polygon(siteCoords, { ...layerStyles.zoning, weight: 2 })
       .bindTooltip('Sighthill & Calders Green Corridor', { permanent: true, direction: 'center' })
+      .on('click', async e => {
+        if (mode !== 'None') return;
+        L.DomEvent.stopPropagation(e);
+        if (!agcGeoraster) await loadAgcRaster();
+        const siteAgc = summarizeAgcInPolygon(sitePolygon.getLatLngs()[0]);
+        const sitePlots = summarizeFieldPlotsInPolygon(sitePolygon.getLatLngs()[0]);
+        const agcText = siteAgc
+          ? `AGC Mean: <strong>${siteAgc.mean.toFixed(2)}</strong> (Max: ${siteAgc.max.toFixed(2)}, ${siteAgc.count} px)`
+          : `AGC raster outside site or still loading`;
+        const plotText = sitePlots.count
+          ? `Field Plots (${sitePlots.plots.map(p => `#${p.plot_id}`).join(', ')}): <strong>${sitePlots.totalKgC.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg C</strong>`
+          : `Field Plots inside site: None`;
+        L.popup()
+          .setLatLng(e.latlng)
+          .setContent(`<strong>Sighthill & Calders Green Corridor</strong><br>${agcText}<br>${plotText}`)
+          .openOn(map);
+      })
       .addTo(map);
 
-    function setLayerMode(mode, btn) {
-      document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+    async function setLayerMode(mode, btn = null) {
+      document.querySelectorAll('.layer-btn').forEach(b => {
+        b.classList.toggle('active', b === btn || (!btn && b.dataset.mode === mode));
+      });
       sitePolygon.setStyle(layerStyles[mode] || layerStyles.zoning);
+
+      if (mode === 'deprivation') {
+        const depLayer = await loadDeprivationGeoJson();
+        if (depLayer && !map.hasLayer(depLayer)) depLayer.addTo(map);
+      } else if (deprivationGeoJsonLayer && map.hasLayer(deprivationGeoJsonLayer)) {
+        map.removeLayer(deprivationGeoJsonLayer);
+      }
+
+      if (mode === 'carbon' || mode === 'planting') {
+        if (!agcLayer) await loadAgcRaster();
+        if (agcLayer && !map.hasLayer(agcLayer)) {
+          agcLayer.addTo(map);
+          const bounds = agcLayer.getBounds();
+          if (bounds && bounds.isValid()) map.fitBounds(bounds);
+        }
+      } else if (agcLayer && map.hasLayer(agcLayer)) {
+        map.removeLayer(agcLayer);
+      }
     }
 
-    // Simplified planar area calculation using Leaflet's projected meter coordinates + Shoelace
+    // Initialize 3 preview maps on homepage
+    const previewConfigs = [
+      { id: 'preview-carbon',      color: '#065f46', fillColor: '#10b981' },
+      { id: 'preview-deprivation', color: '#991b1b', fillColor: '#f59e0b' },
+      { id: 'preview-planting',    color: '#1d4ed8', fillColor: '#3b82f6' }
+    ];
+    const previewMaps = [];
+
+    previewConfigs.forEach(cfg => {
+      const pMap = L.map(cfg.id, {
+        center: [55.9265, -3.2835],
+        zoom: 12,
+        zoomControl: false,
+        attributionControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false
+      });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(pMap);
+      L.polygon(siteCoords, { color: cfg.color, fillColor: cfg.fillColor, fillOpacity: 0.55, weight: 2 }).addTo(pMap);
+      previewMaps.push(pMap);
+    });
+
+    function openTab(tabKey) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+
+      const homeView = document.getElementById('homeView');
+      const mapWorkspace = document.getElementById('mapWorkspace');
+
+      if (tabKey === 'home') {
+        homeView.classList.add('active');
+        mapWorkspace.classList.remove('active');
+        previewMaps.forEach(m => m.invalidateSize());
+        return;
+      }
+
+      homeView.classList.remove('active');
+      mapWorkspace.classList.add('active');
+      map.invalidateSize();
+      setLayerMode(tabKey);
+    }
+
+    // Planar area calculation using Leaflet's projected meter coordinates + Shoelace
     function calcPlanarAreaM2(latLngs) {
       if (!latLngs || latLngs.length < 3) return 0;
       const pts = latLngs.map(ll => L.CRS.EPSG3857.project(L.latLng(ll)));
@@ -193,24 +649,57 @@
       return 0.5 * Math.abs(sum);
     }
 
+    function formatArea(m2) {
+      return `${m2.toLocaleString(undefined, { maximumFractionDigits: 1 })} m² (${(m2 / 10000).toFixed(2)} ha)`;
+    }
+
     function showArea(m2) {
       const el = document.getElementById('areaOut');
       if (!m2) {
         el.textContent = 'Planar Area: —';
         return;
       }
-      el.textContent = `Planar Area: ${m2.toLocaleString(undefined, { maximumFractionDigits: 1 })} m² (${(m2 / 10000).toFixed(2)} ha)`;
+      el.textContent = `Planar Area: ${formatArea(m2)}`;
     }
 
-    // Drawing & Undo state
+    function showPolyCarbon(summary) {
+      const el = document.getElementById('polyCarbonOut');
+      if (!summary) {
+        el.textContent = 'Polygon AGC: —';
+        return;
+      }
+      el.textContent = `Polygon AGC: Mean ${summary.mean.toFixed(1)} | Max ${summary.max.toFixed(1)} (${summary.count} cells)`;
+    }
+
+    function showPolyFieldPlots(plotSummary) {
+      const el = document.getElementById('polyPlotsOut');
+      if (!plotSummary || !plotSummary.count) {
+        el.textContent = 'Field Plots in Polygon: None inside drawn area';
+        return;
+      }
+      const ids = plotSummary.plots.map(p => `#${p.plot_id}`).join(', ');
+      el.textContent = `Plots (${ids}): ${plotSummary.totalKgC.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg C total`;
+    }
+
+    // Drawing, saving multiple polygons, click-to-delete, clear-all, and Undo state
     const drawnGroup = L.featureGroup().addTo(map);
+    const savedPolygons = [];
     const history = [];
     let mode = 'None';
     let points = [];
     let draftLayer = null;
+    let queryMarker = null;
 
     const drawSelect = document.getElementById('drawType');
+    const finishBtn = document.getElementById('finishBtn');
     const undoBtn = document.getElementById('undoBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const savedCountEl = document.getElementById('savedCount');
+    const clickReadoutEl = document.getElementById('clickCarbonReadout');
+
+    function updateSavedCount() {
+      savedCountEl.textContent = `Saved Polygons: ${savedPolygons.length}`;
+    }
 
     function resetDraft() {
       points = [];
@@ -218,6 +707,98 @@
         map.removeLayer(draftLayer);
         draftLayer = null;
       }
+    }
+
+    function clearAllDrawn() {
+      resetDraft();
+      drawnGroup.clearLayers();
+      savedPolygons.length = 0;
+      history.length = 0;
+      updateSavedCount();
+      showArea(0);
+      showPolyCarbon(null);
+      document.getElementById('polyPlotsOut').textContent = 'Field Plots in Polygon: —';
+    }
+
+    function deleteSavedPolygon(polyId) {
+      const idx = savedPolygons.findIndex(p => p.id === polyId);
+      if (idx === -1) return;
+
+      const entry = savedPolygons[idx];
+      drawnGroup.removeLayer(entry.polygon);
+      savedPolygons.splice(idx, 1);
+
+      for (let i = history.length - 1; i >= 0; i--) {
+        if (history[i].type === 'layer' && history[i].polyId === polyId) {
+          history.splice(i, 1);
+          break;
+        }
+      }
+
+      updateSavedCount();
+      const prevPoly = [...history].reverse().find(h => h.areaM2 != null);
+      showArea(prevPoly ? prevPoly.areaM2 : 0);
+      showPolyCarbon(prevPoly ? prevPoly.agcSummary : null);
+      showPolyFieldPlots(prevPoly ? prevPoly.plotSummary : null);
+    }
+
+    function saveCurrentPolygon() {
+      if (mode !== 'Polygon' || points.length < 3) return;
+      const areaM2 = calcPlanarAreaM2(points);
+      const polyId = savedPolygons.length + 1;
+      const agcSummary = summarizeAgcInPolygon(points);
+      const plotSummary = summarizeFieldPlotsInPolygon(points);
+
+      const agcHtml = agcSummary
+        ? `<br>AGC Mean: <strong>${agcSummary.mean.toFixed(2)}</strong> (Max: ${agcSummary.max.toFixed(2)})`
+        : `<br><small>AGC raster outside area or still loading</small>`;
+
+      const plotHtml = plotSummary.count
+        ? `<br>Field Plots (${plotSummary.plots.map(p => `#${p.plot_id}`).join(', ')}): <strong>${plotSummary.totalKgC.toLocaleString(undefined, { maximumFractionDigits: 1 })} kg C</strong>`
+        : `<br><small>No field plots inside polygon</small>`;
+
+      const poly = L.polygon(points, {
+        color: '#047857',
+        fillColor: '#10b981',
+        fillOpacity: 0.45,
+        weight: 2
+      })
+        .bindPopup(
+          `<strong>Polygon #${polyId}</strong><br>` +
+          `Planar Area: ${formatArea(areaM2)}${plotHtml}${agcHtml}<br>` +
+          `<button type="button" onclick="deleteSavedPolygon(${polyId})" style="margin-top:6px;padding:3px 8px;border:1px solid #dc2626;background:#fef2f2;color:#991b1b;border-radius:6px;cursor:pointer;font-size:11px;">Delete Polygon</button>`
+        )
+        .addTo(drawnGroup);
+
+      poly.on('click', e => {
+        if (mode === 'Delete') {
+          L.DomEvent.stopPropagation(e);
+          deleteSavedPolygon(polyId);
+        }
+      });
+
+      savedPolygons.push({
+        id: polyId,
+        polygon: poly,
+        areaM2,
+        agcSummary,
+        plotSummary,
+        coords: points.map(p => [p.lat, p.lng])
+      });
+
+      history.push({ type: 'layer', layer: poly, polyId, areaM2, agcSummary, plotSummary });
+      showArea(areaM2);
+      showPolyCarbon(agcSummary);
+      showPolyFieldPlots(plotSummary);
+      updateSavedCount();
+      resetDraft();
+    }
+
+    function finishCurrentLine() {
+      if (mode !== 'LineString' || points.length < 2) return;
+      const line = L.polyline(points, { color: '#047857', weight: 3 }).addTo(drawnGroup);
+      history.push({ type: 'layer', layer: line });
+      resetDraft();
     }
 
     function redrawDraft(cursorLatLng = null) {
@@ -232,24 +813,73 @@
         draftLayer = L.polyline(pts, { color: '#059669', dashArray: '4,4' }).addTo(map);
       } else if (mode === 'Polygon') {
         draftLayer = L.polygon(pts, { color: '#059669', fillOpacity: 0.25, dashArray: '4,4' }).addTo(map);
-        if (pts.length >= 3) showArea(calcPlanarAreaM2(pts));
+        if (pts.length >= 3) {
+          showArea(calcPlanarAreaM2(pts));
+          showPolyCarbon(summarizeAgcInPolygon(pts));
+          showPolyFieldPlots(summarizeFieldPlotsInPolygon(pts));
+        }
       }
     }
 
     drawSelect.addEventListener('change', e => {
       resetDraft();
       mode = e.target.value;
-      if (mode === 'None') map.doubleClickZoom.enable();
+      if (mode === 'None' || mode === 'Delete') map.doubleClickZoom.enable();
       else map.doubleClickZoom.disable();
     });
 
-    map.on('click', e => {
-      if (mode === 'None') return;
+    finishBtn.addEventListener('click', () => {
+      if (mode === 'Polygon') saveCurrentPolygon();
+      else if (mode === 'LineString') finishCurrentLine();
+    });
+
+    clearAllBtn.addEventListener('click', clearAllDrawn);
+
+    map.on('click', async e => {
+      if (mode === 'Delete') return;
+
+      if (mode === 'None') {
+        if (!agcGeoraster) await loadAgcRaster();
+        const hit = sampleAgcAtLatLng(e.latlng);
+        const nearestPlot = findNearestFieldPlot(e.latlng);
+
+        if (queryMarker) map.removeLayer(queryMarker);
+        queryMarker = L.circleMarker(e.latlng, {
+          radius: 5,
+          color: '#047857',
+          fillColor: '#34d399',
+          fillOpacity: 0.9
+        }).addTo(map);
+
+        const agcLine = hit
+          ? `AGC Pixel: <strong>${hit.value.toFixed(2)}</strong>`
+          : `AGC Pixel: <em>No data at point</em>`;
+        const plotLine = nearestPlot
+          ? `Nearest Plot #${nearestPlot.plot_id} (${Math.round(nearestPlot.distanceM)} m): <strong>${Number(nearestPlot.carbon_kg_c).toLocaleString(undefined, { maximumFractionDigits: 1 })} kg C</strong>`
+          : `No nearby field plot`;
+
+        clickReadoutEl.innerHTML =
+          `${agcLine}<br>${plotLine}<br>` +
+          `<small>${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}</small>`;
+
+        queryMarker.bindPopup(
+          `<strong>Point Carbon Lookup</strong><br>${agcLine}<br>${plotLine}<br>` +
+          `<small>${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}</small>`
+        ).openPopup();
+        return;
+      }
+
       if (mode === 'Point') {
-        const marker = L.circleMarker(e.latlng, { radius: 6, color: '#065f46', fillColor: '#10b981', fillOpacity: 0.9 }).addTo(drawnGroup);
+        const marker = L.circleMarker(e.latlng, {
+          radius: 6,
+          color: '#065f46',
+          fillColor: '#10b981',
+          fillOpacity: 0.9
+        }).addTo(drawnGroup);
         history.push({ type: 'layer', layer: marker });
         return;
       }
+
       points.push(e.latlng);
       history.push({ type: 'vertex' });
       redrawDraft();
@@ -264,18 +894,18 @@
     map.on('dblclick', e => {
       if (mode === 'LineString' && points.length >= 2) {
         L.DomEvent.stopPropagation(e);
-        const line = L.polyline(points, { color: '#047857', weight: 3 }).addTo(drawnGroup);
-        history.push({ type: 'layer', layer: line });
-        resetDraft();
+        if (points.length > 2) {
+          points.pop();
+          if (history.length && history[history.length - 1].type === 'vertex') history.pop();
+        }
+        finishCurrentLine();
       } else if (mode === 'Polygon' && points.length >= 3) {
         L.DomEvent.stopPropagation(e);
-        const areaM2 = calcPlanarAreaM2(points);
-        const poly = L.polygon(points, { color: '#047857', fillColor: '#10b981', fillOpacity: 0.45 })
-          .bindPopup(`Area: ${areaM2.toLocaleString(undefined, { maximumFractionDigits: 1 })} m² (${(areaM2 / 10000).toFixed(2)} ha)`)
-          .addTo(drawnGroup);
-        history.push({ type: 'layer', layer: poly, areaM2 });
-        showArea(areaM2);
-        resetDraft();
+        if (points.length > 3) {
+          points.pop();
+          if (history.length && history[history.length - 1].type === 'vertex') history.pop();
+        }
+        saveCurrentPolygon();
       }
     });
 
@@ -284,14 +914,25 @@
         points.pop();
         if (history.length && history[history.length - 1].type === 'vertex') history.pop();
         redrawDraft();
-        if (mode === 'Polygon') showArea(calcPlanarAreaM2(points));
+        if (mode === 'Polygon') {
+          showArea(calcPlanarAreaM2(points));
+          showPolyCarbon(summarizeAgcInPolygon(points));
+          showPolyFieldPlots(summarizeFieldPlotsInPolygon(points));
+        }
         return;
       }
       const last = history.pop();
       if (last && last.type === 'layer') {
         drawnGroup.removeLayer(last.layer);
+        if (last.polyId != null) {
+          const idx = savedPolygons.findIndex(p => p.id === last.polyId);
+          if (idx !== -1) savedPolygons.splice(idx, 1);
+          updateSavedCount();
+        }
         const prevPoly = [...history].reverse().find(h => h.areaM2 != null);
         showArea(prevPoly ? prevPoly.areaM2 : 0);
+        showPolyCarbon(prevPoly ? prevPoly.agcSummary : null);
+        showPolyFieldPlots(prevPoly ? prevPoly.plotSummary : null);
       }
     });
   </script>
