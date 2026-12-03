@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capital Greenspace</title>
+  <!-- External Leaflet and Leaflet Draw stylesheets -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
   <style>
+    /* =====================================================================
+       1. BASE & PAGE LAYOUT STYLES
+       Resets box sizing and locks full-viewport layout for the WebGIS shell.
+       ===================================================================== */
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -26,6 +31,10 @@
       overflow: hidden;
     }
 
+    /* =====================================================================
+       2. LEFT NAVIGATION SIDEBAR
+       Fixed vertical navigation rail switching between Home and map views.
+       ===================================================================== */
     .left-nav {
       width: 220px;
       flex-shrink: 0;
@@ -77,6 +86,10 @@
       color: #ffffff;
     }
 
+    /* =====================================================================
+       3. MAIN STAGE & VIEW SWITCHING
+       Manages visibility between the Home landing view and map workspace.
+       ===================================================================== */
     .main-stage {
       flex: 1;
       min-width: 0;
@@ -93,6 +106,10 @@
 
     .view-section.active { display: block; }
 
+    /* =====================================================================
+       4. HOME OVERVIEW CARDS
+       Landing page cards for Proposed Planting Zones, Carbon Stock, and Deprivation.
+       ===================================================================== */
     #homeView {
       overflow-y: auto;
       padding: 20px 24px 28px;
@@ -170,6 +187,10 @@
       color: #34d399;
     }
 
+    /* =====================================================================
+       5. MAP WORKSPACE & LEGEND OVERLAYS
+       Styles the Leaflet map container and bottom-left legend stack.
+       ===================================================================== */
     #mapWorkspace {
       position: relative;
       width: 100%;
@@ -269,6 +290,7 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Left Navigation Sidebar: switches between Home and the three map modes -->
     <aside class="left-nav" aria-label="Primary Navigation">
       <div class="nav-brand">
         Capital Greenspace
@@ -288,7 +310,9 @@
       </button>
     </aside>
 
+    <!-- Main Content Stage: holds #homeView and #mapWorkspace -->
     <div class="main-stage">
+      <!-- Home View: summary cards for each map mode -->
       <section id="homeView" class="view-section active" aria-label="Home Overview">
         <div class="home-header">
           <h1>Capital Greenspace — Edinburgh</h1>
@@ -318,8 +342,10 @@
         </div>
       </section>
 
+      <!-- Map Workspace: hosts mode-specific legends and the Leaflet map -->
       <section id="mapWorkspace" class="view-section" aria-label="Interactive Map Workspace">
         <div class="legend-stack">
+          <!-- Carbon Legend: visible only in Carbon Stock mode -->
           <div class="legend-card" id="carbonLegend" style="display: none;">
             <div class="legend-heading">
               <span>Carbon Quartiles (All 4)</span>
@@ -367,6 +393,7 @@
             </div>
           </div>
 
+          <!-- Environmental Deprivation Legend: visible only in Deprivation mode -->
           <div class="legend-card" id="deprivationLegend" style="display: none;">
             <div class="legend-heading">
               <span>Environmental Deprivation</span>
@@ -393,17 +420,24 @@
           </div>
         </div>
 
+        <!-- Leaflet map canvas -->
         <div id="map"></div>
       </section>
     </div>
   </div>
 
+  <!-- External mapping, projection, and GeoTIFF libraries -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
   <script src="https://unpkg.com/proj4@2.11.0/dist/proj4.js"></script>
   <script src="https://unpkg.com/georaster"></script>
   <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
   <script>
+    /* =====================================================================
+       1. MAP INITIALIZATION, BASEMAP & LAYER GROUPS
+       Configures British National Grid (EPSG:27700), Leaflet map, OSM tiles,
+       layer control checkboxes, and Leaflet Draw polygon controls.
+       ===================================================================== */
     const BNG_PROJ = '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +towgs84=446.448,-125.157,542.06,0.15,0.247,0.842,-20.489 +units=m +no_defs';
     if (typeof proj4 !== 'undefined' && !proj4.defs('EPSG:27700')) {
       proj4.defs('EPSG:27700', BNG_PROJ);
@@ -469,6 +503,11 @@
     let carbonQuartilesCache = null;
     let currentMode = 'planting';
 
+    /* =====================================================================
+       2. COLOR PALETTES & QUARTILE CLASSIFICATION
+       Defines Q1–Q4 styles, Viridis ramp, and helpers to resolve quartiles
+       and reproject GeoJSON coordinates from EPSG:27700 to EPSG:4326.
+       ===================================================================== */
     const QUARTILE_STYLES = {
       1: { quartile: 'Q1', color: '#2e0039', weight: 1.8, fillColor: '#440154', fillOpacity: 0.45 },
       2: { quartile: 'Q2', color: '#1e425c', weight: 1.8, fillColor: '#31688e', fillOpacity: 0.45 },
@@ -673,6 +712,11 @@
       return `rgb(${r}, ${g}, ${b})`;
     }
 
+    /* =====================================================================
+       3. DATA LOADERS & INTERACTIVE POPUPS
+       Loads Carbon GeoTIFF raster, Carbon quartiles GeoJSON, and
+       Environmental Deprivation quartiles GeoJSON, with popups and hover.
+       ===================================================================== */
     async function loadCarbonRasterOverlay() {
       if (carbonRasterLayer) return carbonRasterLayer;
       if (typeof parseGeoraster === 'undefined' || typeof GeoRasterLayer === 'undefined') return null;
@@ -874,6 +918,11 @@
       }
     }
 
+    /* =====================================================================
+       4. MODE SWITCHING & TAB NAVIGATION
+       Handles lazy overlay loading from the layer control, legend visibility
+       per mode, polygon drawing in Planting mode, and tab switching.
+       ===================================================================== */
     map.on('overlayadd', async (e) => {
       if (e.layer === carbonQuartilesGroup && carbonQuartilesGroup.getLayers().length === 0) {
         const layer = await loadCarbonQuartilesOverlay();
