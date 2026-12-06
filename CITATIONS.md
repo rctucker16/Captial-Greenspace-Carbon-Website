@@ -49,3 +49,5 @@ Code for creating tabs, w3 schools, https://www.w3schools.com/howto/howto_js_tab
 ## 5. Change Log (Milestones)
 * **2026-12-04:** Resolved Oracle connection and local GeoJSON boundary join in `backend/db_queries.py` (444/444 carbon features and 588/588 ED features verified via Flask API).
 * **2026-12-05:** Designed dual quartile sliders, Turf.js intersection workflow, multi-plot density estimator (`91 Mg C/ha`), and appendix documentation structure.
+
+* Google Gemini was used as a technical brainstorming and coding assistant while building the Capital Greenspace web application to help troubleshoot Oracle-to-GeoJSON data integration in db_queries.py, structure Leaflet and Turf.js interactions in index.html, and organize project notes. All spatial design decisions, data verification, code integration, testing, and final edits were carried out and reviewed by the author.
