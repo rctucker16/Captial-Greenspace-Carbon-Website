@@ -3,7 +3,8 @@ from flask import Flask, jsonify, send_from_directory
 import db_queries
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
+FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
+DATA_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "data"))
 
 app = Flask(__name__)
 
@@ -18,8 +19,14 @@ def add_cors_headers(response):
 
 @app.route("/")
 def serve_index():
-    """Serves index.html from the project root folder."""
+    """Serves index.html from the frontend folder."""
     return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.route("/data/<path:filename>")
+def serve_data(filename):
+    """Serves local data files such as GeoTIFF rasters."""
+    return send_from_directory(DATA_DIR, filename)
 
 
 @app.route("/api/carbon-quartiles")
