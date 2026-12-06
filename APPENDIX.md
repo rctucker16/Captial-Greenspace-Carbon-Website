@@ -2,7 +2,7 @@
 
 Code for creating tabs, w3 schools, https://www.w3schools.com/howto/howto_js_tabs.asp
 
-# CGS Website — Technical & Methodology Log (Appendix Notes)
+# CGS Website — Technical & Methods Log (Appendix Notes)
 
 ## 1. System Architecture & Data Pipeline
 * **Backend Framework:** Python 3 & Flask (`backend/app.py`) serving static frontend assets (`frontend/index.html`) and REST API endpoints (`/api/carbon-quartiles`, `/api/ed-quartiles`) on port `8000`.
