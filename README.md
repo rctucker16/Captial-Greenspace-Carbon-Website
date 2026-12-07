@@ -1,9 +1,12 @@
-# Edinburgh Capital Greenspace Website 
+# Captial Greenspace - Edinburgh WebGIS 
 
-An interactive geospatial web application designed to support Edinburgh's urban forestry goals by balancing carbon sequestration capacity with social equity prioritization.
+An interactive web map for exploring carbon storage, environmental deprivation, environmental deprivation quartiles (Q1 - Q4), and poteneial tree-planting sites across Edinburgh's greenspaces.
 
 # Project Overview
-The central element of this project is an interactive Leaflet-based WebGIS interface that allows decision-makers, stakeholders, urban planner and the public to explore Edinburgh's public greenspaces. The tool bridges environmental remote sensing (LiDAR-derived carbon stock) with socio-economic data (Scottish Index of Multiple Deprivation) to optimize future tree-planting locations.
+
+Urban trees and public greenspaces do more than add greenery-they store and help offset environmental pressures in neighborhoods that face higher deprivation. This project brings carbon stock and environmental deprivation data together on an interactive map so planners, community groups, and reviewers can explore where greenspace exists today, see where environmental need is highest, and sketch out potential planting plots.
+
+The application is build as a self-contained single-page Webpage ('index.html') backed by static GeoJSON snapshots ('./data/carbon_quartiles.json' and .'
 
 # Key UI Features & Capabilities 
 
