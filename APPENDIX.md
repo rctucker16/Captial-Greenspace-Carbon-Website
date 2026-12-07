@@ -42,7 +42,7 @@ Code for creating tabs, w3 schools, https://www.w3schools.com/howto/howto_js_tab
 | **Database Driver** | `python-oracledb` | https://python-oracledb.readthedocs.io/ | Connecting Flask backend to Oracle database `GLRNLIVE_PRMY`. |
 | **Web Server** | Flask | https://flask.palletsprojects.com/ | Routing frontend HTML/data files and JSON API endpoints. |
 | **UI / Code Scaffolding** | Team Wireframes & AI Assistance (Gemini) | Conversation logs (Dec 2026) | Adapted slider UI structure, `L.control` slider boilerplate, and Turf.js intersection/carbon calculation helpers. |
-| **91 Mg C/ha Coefficient** | `[Author / Organization, Year]` | `[DOI / Report Title / URL]` | Benchmark carbon storage rate per hectare used in plot estimator (`*` footnote). |
+| **91 Mg C/ha Coefficient** | Stubbings, M. / University of Edinburgh, 2026 | Carbon density of Edinburgh's greenspaces estimated from LiDAR data | Carbon storage per hectare used in plot estimator (`*` footnote). |
 
 ---
 
