@@ -1,4 +1,4 @@
-# Captial Greenspace - Edinburgh WebGIS 
+# Capital Greenspace Website
 
 An interactive web map for exploring carbon storage, environmental deprivation, environmental deprivation quartiles (Q1 - Q4), and poteneial tree-planting sites across Edinburgh's greenspaces.
 
