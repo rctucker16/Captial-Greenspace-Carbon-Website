@@ -508,7 +508,7 @@
           <div class="home-bottom-row">
             <article class="map-card" onclick="openTab('carbon')">
               <h2>Carbon Stock </h2>
-              <p>A carbon map of Edinburgh's public greenspaces at 20m resolution. </p>
+              <p>A Carbon map of Edinburgh's public greenspaces at 20m resolution. </p>
               <span class="card-cta">Open Carbon Stock →</span>
             </article>
 
@@ -722,12 +722,12 @@
       proj4.defs('EPSG:27700', BNG_PROJ);
     }
 
-    const map = L.map('map', { doubleClickZoom: true }).setView([55.9265, -3.2835], 12);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5mmi_1_b00a5a5258315f39ddf5b0e6', {
+         attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+         subdomains: 'abcd',
+         maxZoom: 20
+      }).addTo(map);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap contributors'
-    }).addTo(map);
 
     const canvasRenderer = L.canvas({ padding: 0.5 });
 
@@ -1160,7 +1160,7 @@
         [33, 145, 140],
         [94, 201, 98],
         [253, 231, 37]
-      ];
+      ]; 
       const scaled = clamped * (stops.length - 1);
       const idx = Math.min(stops.length - 2, Math.floor(scaled));
       const frac = scaled - idx;
