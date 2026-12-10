@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Capital Greenspace </title>
+  <title>Capital Greenspace</title>
   <!-- External Leaflet and Leaflet Draw stylesheets -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
@@ -107,7 +107,7 @@
     .view-section.active { display: block; }
 
     /* =====================================================================
-       4. HOME OVERVIEW CARDS
+       4. HOME OVERVIEW CARDS & MINI-MAP PREVIEWS
        Landing page cards for Proposed Planting Zones, Carbon Stock, and Deprivation.
        ===================================================================== */
     #homeView {
@@ -185,6 +185,27 @@
       font-size: 12px;
       font-weight: 700;
       color: #34d399;
+    }
+
+    .card-preview-map {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1f2937;
+    }
+
+    .card-preview-map.featured {
+      height: 245px;
+    }
+
+    .card-preview-canvas {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     /* =====================================================================
@@ -293,7 +314,7 @@
       bottom: 18px;
       right: 14px;
       z-index: 1000;
-      width: 345px;
+      width: 355px;
       max-height: calc(100% - 175px);
       overflow-y: auto;
       background: rgba(255, 255, 255, 0.97);
@@ -396,6 +417,51 @@
 
     .generate-btn:hover { background: #047857; }
 
+    /* Step-by-Step Guide inside Planting Planner Panel */
+    .guide-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    .guide-panel summary {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #065f46;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .guide-panel h3 {
+      margin: 10px 0 4px;
+      font-size: 12px;
+      color: #111827;
+    }
+
+    .guide-panel p {
+      margin: 0 0 6px;
+    }
+
+    .guide-panel ul, .guide-panel ol {
+      margin: 0 0 6px;
+      padding-left: 18px;
+    }
+
+    .guide-panel li {
+      margin-bottom: 4px;
+    }
+
+    .guide-panel code {
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
     .plot-name-input {
       width: 100%;
       padding: 7px 9px;
@@ -491,7 +557,7 @@
 
     <!-- Main Content Stage: holds #homeView and #mapWorkspace -->
     <div class="main-stage">
-      <!-- Home View: summary cards for each map mode -->
+      <!-- Home View: live mini-map cards for each map mode -->
       <section id="homeView" class="view-section active" aria-label="Home Overview">
         <div class="home-header">
           <h1>Capital Greenspace — Edinburgh</h1>
@@ -500,19 +566,28 @@
 
         <div class="home-grid">
           <article class="map-card" onclick="openTab('planting')">
+            <div class="card-preview-map featured">
+              <div id="homePreviewPlanting" class="card-preview-canvas"></div>
+            </div>
             <h2>Proposed Planting Zones</h2>
-            <p>Identify priority areas for planting based on environmental deprivation and carbon quartiles.</p>
+            <p>Identify priority areas for planting based on environmental deprivation and carbon quartiles, draw custom plots, and estimate carbon gains.</p>
             <span class="card-cta">Open Proposed Planting Zones →</span>
           </article>
 
           <div class="home-bottom-row">
             <article class="map-card" onclick="openTab('carbon')">
-              <h2>Carbon Stock </h2>
-              <p>A Carbon map of Edinburgh's public greenspaces at 20m resolution. </p>
+              <div class="card-preview-map">
+                <div id="homePreviewCarbon" class="card-preview-canvas"></div>
+              </div>
+              <h2>Carbon Stock</h2>
+              <p>A Carbon map of Edinburgh's public greenspaces at 20m resolution.</p>
               <span class="card-cta">Open Carbon Stock →</span>
             </article>
 
             <article class="map-card" onclick="openTab('deprivation')">
+              <div class="card-preview-map">
+                <div id="homePreviewDeprivation" class="card-preview-canvas"></div>
+              </div>
               <h2>Environmental Deprivation</h2>
               <p>Deprivation quartiles based on canopy cover and access to greenspaces.</p>
               <span class="card-cta">Open Environmental Deprivation →</span>
@@ -645,6 +720,42 @@
             Adjust sliders and click Generate to isolate overlapping priority zones.
           </div>
 
+          <!-- Step-by-Step User Guide (Steps 1–5) -->
+          <details class="guide-panel" open>
+            <summary>How to Use the Proposed Planting Zones Page (Step-by-Step Guide)</summary>
+            <p style="margin-top: 8px;">
+              The <strong>Proposed Planting Zones</strong> view is designed for testing where new planting could overlap with higher environmental deprivation and lower existing carbon storage.
+            </p>
+
+            <h3>1. Open the Proposed Planting Zones View</h3>
+            <p>
+              Select <strong>Proposed Planting Zones</strong> in the left navigation bar (or click its card on the <strong>Home</strong> screen). The map opens over Edinburgh with the planner controls in the bottom-right panel.
+            </p>
+
+            <h3>2. Filter with the Quartile Sliders</h3>
+            <ul>
+              <li><strong>Environmental deprivation slider:</strong> Move in 25% steps (<code>0%</code>, <code>25%</code>, <code>50%</code>, <code>75%</code>, <code>All</code>) to show progressively more of the highest-deprivation zones.</li>
+              <li><strong>Carbon storage slider:</strong> Move in 25% steps (<code>0%</code>, <code>25%</code>, <code>50%</code>, <code>75%</code>, <code>All</code>) to show progressively more of the lowest-carbon-storage zones.</li>
+            </ul>
+
+            <h3>3. Generate Overlapping Priority Zones</h3>
+            <p>
+              Once you have set one or both sliders above <code>0%</code>, click <strong>Generate Proposed Planting Zones</strong>. The app uses Turf.js to intersect the active deprivation and carbon layers and highlights overlapping areas on the map, updating the status message below the button.
+            </p>
+
+            <h3>4. Name and Draw Custom Planting Plots</h3>
+            <ol>
+              <li>Type a name into <strong>Next Plot Name (Writing Mode)</strong> (for example, <code>Wester Hailes North Block</code>), or leave it blank to use an automatic plot number.</li>
+              <li>Click the polygon tool in the top-left map toolbar, click around your proposed planting area, and close the shape to finish.</li>
+              <li>Your new plot appears in the panel list with its area in hectares and estimated carbon storage. You can click <strong>Rename</strong> next to a plot to update its name later.</li>
+            </ol>
+
+            <h3>5. Drop Points Inside Polygons</h3>
+            <p>
+              Select the marker tool in the top-left toolbar and click on the map. The app checks whether the point falls inside a drawn plot or priority zone and notes that relationship in the marker popup and plot summary.
+            </p>
+          </details>
+
           <!-- Custom Plot Naming, Drawing, Points Inside Polygons & Density Carbon Estimator -->
           <div class="planner-block">
             <div class="planner-title-row">
@@ -688,7 +799,7 @@
             <div id="savedPlotsList" class="plots-summary-list"></div>
 
             <div class="footnote-box">
-              * <strong>Carbon Storage Estimation</strong> = 91 Mg C ha<sup>−1</sup> × Area (ha) × Density (%).
+              <strong>Carbon Storage Estimation</strong> = 91 Mg C ha<sup>−1</sup> × Area (ha) × Density (%).
               Based on UK urban/peri-urban woodland biomass carbon density benchmark (91 Megagrams C per hectare at full canopy stocking; scaled proportionally by user-selected planting density).
             </div>
           </div>
@@ -710,24 +821,26 @@
   <script>
     /* =====================================================================
        1. MAP INITIALIZATION, BASEMAP & LAYER GROUPS
-       Configures British National Grid (EPSG:27700), Leaflet map, OSM tiles,
+       Configures British National Grid (EPSG:27700), Leaflet map, CARTO tiles,
        layer control checkboxes, and Leaflet Draw polygon & point controls.
        ===================================================================== */
-    const API_BASE = window.location.origin.startsWith('http')
-      ? window.location.origin
-      : 'http://127.0.0.1:8000';
-
     const BNG_PROJ = '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +towgs84=446.448,-125.157,542.06,0.15,0.247,0.842,-20.489 +units=m +no_defs';
     if (typeof proj4 !== 'undefined' && !proj4.defs('EPSG:27700')) {
       proj4.defs('EPSG:27700', BNG_PROJ);
     }
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5mmi_1_b00a5a5258315f39ddf5b0e6', {
-         attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-         subdomains: 'abcd',
-         maxZoom: 20
-      }).addTo(map);
+    const CARTO_TILE_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5mmi_1_b00a5a5258315f39ddf5b0e6';
 
+    const map = L.map('map', {
+      center: [55.9533, -3.1883],
+      zoom: 11
+    });
+
+    L.tileLayer(CARTO_TILE_URL, {
+      attribution: '© OpenStreetMap contributors © CARTO',
+      subdomains: 'abcd',
+      maxZoom: 20
+    }).addTo(map);
 
     const canvasRenderer = L.canvas({ padding: 0.5 });
 
@@ -757,7 +870,7 @@
 
     function getDensityFillColor(densityPct) {
       const ratio = Math.max(0, Math.min(1, Number(densityPct) / 100));
-      const lightness = Math.round(82 - ratio * 52); // 82% light green -> 30% deep green
+      const lightness = Math.round(82 - ratio * 52);
       return `hsl(140, 55%, ${lightness}%)`;
     }
 
@@ -783,9 +896,7 @@
           if (turf.booleanPointInPolygon(ptGj, polyGj)) {
             count += 1;
           }
-        } catch (err) {
-          // Ignore malformed geometries
-        }
+        } catch (err) {}
       });
       return count;
     }
@@ -977,646 +1088,464 @@
       });
     }
 
-    let carbonRasterLayer = null;
-    let carbonQuartilesLayer = null;
-    let deprivationGeoJsonLayer = null;
-    let proposedZonesLayer = null;
-    let deprivationCache = null;
-    let carbonQuartilesCache = null;
-    let currentMode = 'home';
-    let edFilterValue = 0;
-    let carbonFilterValue = 0;
-
     /* =====================================================================
-       2. COLOR PALETTES & QUARTILE CLASSIFICATION
-       Defines Q1–Q4 styles, Viridis ramp, and helpers to resolve quartiles
-       and reproject GeoJSON coordinates from EPSG:27700 to EPSG:4326.
+       2. DATA FETCHERS, HOVER POPUPS & LAYER RENDERERS
+       Loads ./data/carbon_quartiles.json, ./data/ed_quartiles.json, and GeoTIFF.
        ===================================================================== */
-    const QUARTILE_STYLES = {
-      1: { quartile: 'Q1', color: '#2e0039', weight: 1.8, fillColor: '#440154', fillOpacity: 0.45 },
-      2: { quartile: 'Q2', color: '#1e425c', weight: 1.8, fillColor: '#31688e', fillOpacity: 0.45 },
-      3: { quartile: 'Q3', color: '#1d734a', weight: 1.8, fillColor: '#35b779', fillOpacity: 0.45 },
-      4: { quartile: 'Q4', color: '#854d0e', weight: 1.8, fillColor: '#fde725', fillOpacity: 0.48 }
-    };
+    let cachedCarbonGeoJson = null;
+    let cachedDeprivationGeoJson = null;
+    let rasterLoaded = false;
 
-    function getDeprivationColor(qNum) {
-      switch (qNum) {
-        case 1: return '#7f1d1d';
-        case 2: return '#dc2626';
-        case 3: return '#f97316';
-        case 4:
-        default: return '#fde047';
+    function isInsideEdinburghBounds(feature) {
+      if (!feature || !feature.geometry || typeof turf === 'undefined') return true;
+      try {
+        const [minLng, minLat, maxLng, maxLat] = turf.bbox(feature);
+        const centerLat = (minLat + maxLat) / 2;
+        const centerLng = (minLng + maxLng) / 2;
+        return centerLat >= 55.80 && centerLat <= 56.02 && centerLng >= -3.45 && centerLng <= -3.05;
+      } catch (err) {
+        return true;
       }
     }
 
-    function hasProjectedCoords(coords) {
-      if (!Array.isArray(coords) || coords.length === 0) return false;
-      if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
-        return Math.abs(coords[0]) > 180 || Math.abs(coords[1]) > 90;
+    function parseQuartileValue(raw) {
+      if (raw === null || raw === undefined) return null;
+      if (typeof raw === 'number') {
+        return [1, 2, 3, 4].includes(raw) ? raw : null;
       }
-      return hasProjectedCoords(coords[0]);
-    }
-
-    function transformCoordsTo4326(coords) {
-      if (!Array.isArray(coords) || coords.length === 0) return coords;
-      if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
-        if (typeof proj4 === 'undefined') return coords;
-        const [lon, lat] = proj4('EPSG:27700', 'EPSG:4326', [coords[0], coords[1]]);
-        return [lon, lat];
-      }
-      return coords.map(transformCoordsTo4326);
-    }
-
-    function normalizeGeoJsonTo4326(geojson) {
-      if (!geojson || !Array.isArray(geojson.features)) return geojson;
-      const sample = geojson.features.find((f) => f?.geometry?.coordinates)?.geometry?.coordinates;
-      if (!hasProjectedCoords(sample)) return geojson;
-
-      return {
-        ...geojson,
-        features: geojson.features.map((feat) => {
-          if (!feat?.geometry?.coordinates) return feat;
-          return {
-            ...feat,
-            geometry: {
-              ...feat.geometry,
-              coordinates: transformCoordsTo4326(feat.geometry.coordinates)
-            }
-          };
-        })
-      };
-    }
-
-    function resolveQuartileFromProps(props, keys, index = 0, total = 1) {
-      for (const key of keys) {
-        const val = props[key];
-        if (val !== undefined && val !== null && String(val).trim() !== '') {
-          const text = String(val).toLowerCase().trim();
-          const qMatch = text.match(/\bq?([1-4])\b/);
-          if (qMatch) return Number(qMatch[1]);
-          if (text.includes('1st') || text.includes('lowest') || text.includes('least')) return 1;
-          if (text.includes('2nd') || text.includes('low')) return 2;
-          if (text.includes('3rd') || text.includes('moderate') || text.includes('mid')) return 3;
-          if (text.includes('4th') || text.includes('highest') || text.includes('most')) return 4;
-
-          const num = Number(val);
-          if (!Number.isNaN(num)) {
-            if (num >= 1 && num <= 4 && Number.isInteger(num)) return num;
-            if (num <= 0.25) return 1;
-            if (num <= 0.5) return 2;
-            if (num <= 0.75) return 3;
-            return 4;
-          }
-        }
-      }
-
-      const safeTotal = Math.max(1, total);
-      const ratio = index / safeTotal;
-      if (ratio < 0.25) return 1;
-      if (ratio < 0.5) return 2;
-      if (ratio < 0.75) return 3;
-      return 4;
-    }
-
-    function resolveQuartileBucket(feature, index = 0, total = 1) {
-      const props = feature.properties || {};
-      return resolveQuartileFromProps(
-        props,
-        [
-          '_quartile_bucket',
-          'c_quart',
-          'C_QUART',
-          'c_q',
-          'C_Q',
-          'quartile',
-          'QUARTILE',
-          'carbon_quartile',
-          'CARBON_QUARTILE',
-          'q',
-          'Q',
-          'carbon_mean',
-          'carbon_sum',
-          'value'
-        ],
-        index,
-        total
-      );
-    }
-
-    function resolveDeprivationQuartile(feature, index = 0, total = 1) {
-      const props = feature.properties || {};
-      return resolveQuartileFromProps(
-        props,
-        [
-          '_ed_q_label',
-          'ed_quart',
-          'ED_QUART',
-          'ed_quartile',
-          'deprivation_quartile',
-          'quartile',
-          'QUARTILE',
-          'q',
-          'Q',
-          'index_score',
-          'score',
-          'rank'
-        ],
-        index,
-        total
-      );
-    }
-
-    function updateQuartileCounts(features) {
-      const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      const total = features.length || 1;
-      features.forEach((feat, idx) => {
-        const q = resolveQuartileBucket(feat, idx, total);
-        counts[q] = (counts[q] || 0) + 1;
-      });
-      document.getElementById('q1Count').textContent = `${counts[1]}`;
-      document.getElementById('q2Count').textContent = `${counts[2]}`;
-      document.getElementById('q3Count').textContent = `${counts[3]}`;
-      document.getElementById('q4Count').textContent = `${counts[4]}`;
-    }
-
-    function updateDeprivationCounts(features) {
-      const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      const total = features.length || 1;
-      features.forEach((feat, idx) => {
-        const q = resolveDeprivationQuartile(feat, idx, total);
-        counts[q] = (counts[q] || 0) + 1;
-      });
-      document.getElementById('edQ1Count').textContent = `${counts[1]}`;
-      document.getElementById('edQ2Count').textContent = `${counts[2]}`;
-      document.getElementById('edQ3Count').textContent = `${counts[3]}`;
-      document.getElementById('edQ4Count').textContent = `${counts[4]}`;
-    }
-
-    function viridisColor(t) {
-      const clamped = Math.max(0, Math.min(1, t));
-      const stops = [
-        [68, 1, 84],
-        [59, 82, 139],
-        [33, 145, 140],
-        [94, 201, 98],
-        [253, 231, 37]
-      ]; 
-      const scaled = clamped * (stops.length - 1);
-      const idx = Math.min(stops.length - 2, Math.floor(scaled));
-      const frac = scaled - idx;
-      const [r1, g1, b1] = stops[idx];
-      const [r2, g2, b2] = stops[idx + 1];
-      const r = Math.round(r1 + (r2 - r1) * frac);
-      const g = Math.round(g1 + (g2 - g1) * frac);
-      const b = Math.round(b1 + (b2 - b1) * frac);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-
-    /* =====================================================================
-       3. DATA LOADERS & INTERACTIVE POPUPS
-       Loads Carbon GeoTIFF raster, Carbon quartiles GeoJSON from Flask/Oracle,
-       and Environmental Deprivation quartiles GeoJSON from Flask/Oracle.
-       ===================================================================== */
-    async function loadCarbonRasterOverlay() {
-      if (carbonRasterLayer) return carbonRasterLayer;
-      if (typeof parseGeoraster === 'undefined' || typeof GeoRasterLayer === 'undefined') return null;
-
-      const candidates = ['./data/AGC_20m_2m.tif', './data/ABC_20m_2m.tif'];
-      for (const path of candidates) {
-        try {
-          const res = await fetch(path);
-          if (!res.ok) continue;
-          const arrayBuffer = await res.arrayBuffer();
-          const georaster = await parseGeoraster(arrayBuffer);
-
-          const minVal = Number.isFinite(georaster.mins?.[0]) ? georaster.mins[0] : 0;
-          const maxVal = Number.isFinite(georaster.maxs?.[0]) ? georaster.maxs[0] : 1;
-          const span = maxVal - minVal || 1;
-
-          document.getElementById('carbonMin').textContent = minVal.toFixed(2);
-          document.getElementById('carbonMid').textContent = (minVal + span * 0.5).toFixed(2);
-          document.getElementById('carbonMax').textContent = maxVal.toFixed(2);
-
-          carbonRasterLayer = new GeoRasterLayer({
-            georaster,
-            opacity: 0.6,
-            resolution: 128,
-            pixelValuesToColorFn: (values) => {
-              const v = values[0];
-              if (v === null || v === undefined || Number.isNaN(v) || v === georaster.noDataValue) {
-                return null;
-              }
-              return viridisColor((v - minVal) / span);
-            }
-          });
-
-          carbonRasterGroup.clearLayers();
-          carbonRasterGroup.addLayer(carbonRasterLayer);
-          return carbonRasterLayer;
-        } catch (err) {
-          console.warn(`Raster ${path} not loaded:`, err);
-        }
+      const str = String(raw).trim().toUpperCase();
+      const match = str.match(/[1-4]/);
+      if (match) {
+        const num = Number(match[0]);
+        return [1, 2, 3, 4].includes(num) ? num : null;
       }
       return null;
     }
 
-    function attachLazyPopup(feature, layer, extraNote = '') {
-      layer.on('click', () => {
-        const props = feature.properties || {};
-        const rows = Object.entries(props)
-          .filter(([k]) => !k.startsWith('_'))
-          .slice(0, 12)
-          .map(([k, v]) => `<strong>${k}:</strong> ${v ?? 'N/A'}`)
-          .join('<br>');
-        const header = extraNote ? `<strong>${extraNote}</strong><br>` : '';
-        layer.bindPopup(header + (rows || 'Feature')).openPopup();
-      });
+    function getCarbonQuartile(props) {
+      if (!props) return null;
+      const raw =
+        props.carbon_quartile ??
+        props.carbon_q ??
+        props.c_q ??
+        props.quartile ??
+        props.Quartile ??
+        props.QUARTILE ??
+        props.q;
+      return parseQuartileValue(raw);
     }
 
-      async function fetchCarbonQuartilesGeoJson() {
-  if (typeof carbonQuartilesCache !== 'undefined' && carbonQuartilesCache) {
-    return carbonQuartilesCache;
-  }
-
-  let raw;
-  try {
-    const res = await fetch(`${API_BASE}/api/carbon-quartiles`);
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} from /api/carbon-quartiles`);
+    function getEdQuartile(props) {
+      if (!props) return null;
+      const raw =
+        props.ed_q ??
+        props.ed_quartile ??
+        props.quartile ??
+        props.Quartile ??
+        props.QUARTILE ??
+        props.q;
+      return parseQuartileValue(raw);
     }
-    raw = await res.json();
-  } catch (err) {
-    const fallbackRes = await fetch('./data/carbon_quartiles.json');
-    if (!fallbackRes.ok) {
-      throw new Error(`Fallback failed: HTTP ${fallbackRes.status} from ./data/carbon_quartiles.json`);
-    }
-    raw = await fallbackRes.json();
-  }
 
-  const normalized =
-    typeof normalizeGeoJsonTo4326 === 'function'
-      ? normalizeGeoJsonTo4326(raw)
-      : raw;
-
-  if (typeof carbonQuartilesCache !== 'undefined') {
-    carbonQuartilesCache = normalized;
-  }
-  return normalized;
-}
-
-    async function loadCarbonQuartilesOverlay(maxSliderPct = 100) {
-      try {
-        const geojson = await fetchCarbonQuartilesGeoJson();
-        const features = Array.isArray(geojson?.features) ? geojson.features : [];
-        if (!features.length) return null;
-
-        updateQuartileCounts(features);
-
-        const maxBucket = Math.round(Number(maxSliderPct) / 25);
-        carbonQuartilesGroup.clearLayers();
-        if (maxBucket <= 0) {
-          carbonQuartilesLayer = null;
-          return null;
-        }
-
-        const enrichedFeatures = features
-          .map((feat, idx) => {
-            const bucket = resolveQuartileBucket(feat, idx, features.length);
-            return {
-              ...feat,
-              properties: {
-                ...(feat.properties || {}),
-                _quartile_num: bucket,
-                _quartile_bucket: QUARTILE_STYLES[bucket].quartile
-              }
-            };
-          })
-          .filter((feat) => feat.properties._quartile_num <= maxBucket);
-
-        carbonQuartilesLayer = L.geoJSON(
-          { ...geojson, features: enrichedFeatures },
-          {
-            renderer: canvasRenderer,
-            style: (feature) => {
-              const qNum = feature.properties?._quartile_num || 4;
-              return QUARTILE_STYLES[qNum] || QUARTILE_STYLES[4];
-            },
-            onEachFeature: (feature, layer) => {
-              const qLabel = feature.properties?._quartile_bucket || '';
-              attachLazyPopup(feature, layer, `Carbon Quartile (${qLabel})`);
-            }
-          }
-        );
-
-        carbonQuartilesGroup.addLayer(carbonQuartilesLayer);
-        if (typeof carbonQuartilesLayer.bringToFront === 'function') {
-          carbonQuartilesLayer.bringToFront();
-        }
-        return carbonQuartilesLayer;
-      } catch (err) {
-        console.error('Carbon quartiles error:', err);
-        return null;
+    function formatNum(val, decimals = 2) {
+      if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) {
+        return 'N/A';
       }
+      return Number(val).toFixed(decimals);
     }
 
-    function getDeprivationStyle(feature, mode = 'deprivation') {
-      const qNum = Number(feature.properties?._ed_q_num) || 4;
-      const isOverlay = mode === 'planting';
-      return {
-        color: '#ffffff',
-        weight: isOverlay ? 2 : 1.5,
-        dashArray: isOverlay ? '' : '2',
-        fillColor: getDeprivationColor(qNum),
-        fillOpacity: isOverlay ? 0.28 : 0.65
-      };
+    function getZoneName(props) {
+      if (!props) return 'Unnamed Zone';
+      return (
+        props.name ??
+        props.Name ??
+        props.zone_name ??
+        props.dz_name ??
+        props.DataZone_Name ??
+        props.zone_code ??
+        props.DataZone ??
+        'Edinburgh Zone'
+      );
     }
 
-    function highlightDeprivationFeature(e) {
-      const layer = e.target;
-      layer.setStyle({
-        weight: 4,
-        color: '#111827',
-        dashArray: '',
-        fillOpacity: 0.85
-      });
-      if (typeof layer.bringToFront === 'function') {
-        layer.bringToFront();
-      }
-    }
-
-    function resetDeprivationHighlight(e) {
-      if (deprivationGeoJsonLayer && typeof deprivationGeoJsonLayer.resetStyle === 'function') {
-        deprivationGeoJsonLayer.resetStyle(e.target);
-      }
+    async function fetchCarbonQuartilesGeoJson() {
+      if (cachedCarbonGeoJson) return cachedCarbonGeoJson;
+      const res = await fetch('./data/carbon_quartiles.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status} from ./data/carbon_quartiles.json`);
+      cachedCarbonGeoJson = await res.json();
+      return cachedCarbonGeoJson;
     }
 
     async function fetchDeprivationGeoJson() {
-  if (typeof deprivationCache !== 'undefined' && deprivationCache) {
-    return deprivationCache;
-  }
-
-  let raw;
-  try {
-    const res = await fetch(`${API_BASE}/api/ed-quartiles`);
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} from /api/ed-quartiles`);
+      if (cachedDeprivationGeoJson) return cachedDeprivationGeoJson;
+      const res = await fetch('./data/ed_quartiles.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status} from ./data/ed_quartiles.json`);
+      cachedDeprivationGeoJson = await res.json();
+      return cachedDeprivationGeoJson;
     }
-    raw = await res.json();
-  } catch (err) {
-    const fallbackRes = await fetch('./data/ed_quartiles.json');
-    if (!fallbackRes.ok) {
-      throw new Error(`Fallback failed: HTTP ${fallbackRes.status} from ./data/ed_quartiles.json`);
+
+    async function loadCarbonQuartilesOverlay(maxPct = 100) {
+      const data = await fetchCarbonQuartilesGeoJson();
+      carbonQuartilesGroup.clearLayers();
+      const maxQ = maxPct === 0 ? 0 : Math.ceil(maxPct / 25);
+      const colors = { 1: '#440154', 2: '#31688e', 3: '#35b779', 4: '#fde725' };
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      const layer = L.geoJSON(data, {
+        renderer: canvasRenderer,
+        filter: (feature) => {
+          const q = getCarbonQuartile(feature.properties);
+          if (q) counts[q] += 1;
+          return maxQ > 0 && (!q || q <= maxQ);
+        },
+        style: (feature) => {
+          const q = getCarbonQuartile(feature.properties) || 2;
+          return {
+            color: colors[q],
+            weight: 1,
+            fillColor: colors[q],
+            fillOpacity: 0.62
+          };
+        },
+        onEachFeature: (feature, lyr) => {
+          const p = feature.properties || {};
+          const qNum = getCarbonQuartile(p);
+          const qLabel = qNum ? `Q${qNum}` : (p.carbon_quartile ?? 'N/A');
+          const baseColor = qNum ? colors[qNum] : '#31688e';
+          const parkName = p.site_name ?? p.name ?? 'Greenspace';
+          const parkType = p.site_function ?? 'N/A';
+          const carbonSum = formatNum(p.carbon_sum, 2);
+          const carbonMean = formatNum(p.carbon_mean, 2);
+
+          const html =
+            `<div style="font-size:12px; line-height:1.45;">` +
+            `<strong>Park Name:</strong> ${parkName}<br>` +
+            `<strong>Type:</strong> ${parkType}<br>` +
+            `<strong>Tree carbon stock (Mg C/ha):</strong> ${carbonSum}<br>` +
+            `<strong>Mean of carbon:</strong> ${carbonMean}<br>` +
+            `<strong>Quartile:</strong> ${qLabel}` +
+            `</div>`;
+
+          lyr.bindTooltip(html, { sticky: true, direction: 'top' });
+          lyr.bindPopup(html);
+
+          lyr.on('mouseover', () => {
+            if (typeof lyr.setStyle === 'function') {
+              lyr.setStyle({ color: baseColor, weight: 2.5, fillColor: baseColor, fillOpacity: 0.85 });
+            }
+          });
+          lyr.on('mouseout', () => {
+            if (typeof lyr.setStyle === 'function') {
+              lyr.setStyle({ color: baseColor, weight: 1, fillColor: baseColor, fillOpacity: 0.62 });
+            }
+          });
+        }
+      });
+
+      carbonQuartilesGroup.addLayer(layer);
+      ['q1Count', 'q2Count', 'q3Count', 'q4Count'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = counts[idx + 1];
+      });
     }
-    raw = await fallbackRes.json();
-  }
 
-  const normalized =
-    typeof normalizeGeoJsonTo4326 === 'function'
-      ? normalizeGeoJsonTo4326(raw)
-      : raw;
+    async function loadDeprivationOverlay(maxPct = 100) {
+      const data = await fetchDeprivationGeoJson();
+      deprivationGroup.clearLayers();
+      const maxQ = maxPct === 0 ? 0 : Math.ceil(maxPct / 25);
+      const colors = { 1: '#7f1d1d', 2: '#dc2626', 3: '#f97316', 4: '#fde047' };
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
 
-  if (typeof deprivationCache !== 'undefined') {
-    deprivationCache = normalized;
-  }
-  return normalized;
-}
+      const layer = L.geoJSON(data, {
+        interactive: true,
+        renderer: canvasRenderer,
+        filter: (feature) => {
+          if (!isInsideEdinburghBounds(feature)) return false;
+          const q = getEdQuartile(feature.properties);
+          if (q) counts[q] += 1;
+          return maxQ > 0 && (!q || q <= maxQ);
+        },
+        style: (feature) => {
+          const q = getEdQuartile(feature.properties) || 1;
+          return {
+            color: colors[q],
+            weight: 1,
+            fillColor: colors[q],
+            fillOpacity: 0.62
+          };
+        },
+        onEachFeature: (feature, lyr) => {
+          const p = feature.properties || {};
+          const qNum = getEdQuartile(p);
+          const baseColor = qNum ? colors[qNum] : '#dc2626';
+          const edIndex = formatNum(p.ed_index, 2);
+          const edClass = p.ed_q ?? (qNum ? `Q${qNum}` : 'N/A');
+          const zoneName = getZoneName(p);
+          const totalPop =
+            p.TotPop2011 !== undefined && p.TotPop2011 !== null && p.TotPop2011 !== ''
+              ? Number(p.TotPop2011).toLocaleString()
+              : 'N/A';
+          const canopyPct = formatNum(p.canopy_pct, 1);
+          const walkM = formatNum(p.walk_m, 0);
 
-    async function loadDeprivationOverlay(mode = currentMode, maxSliderPct = 100) {
+          const html =
+            `<div style="font-size:12px; line-height:1.45;">` +
+            `<strong>Name:</strong> ${zoneName}<br>` +
+            `<strong>Environmental deprivation index:</strong> ${edIndex}<br>` +
+            `<strong>Deprivation class:</strong> ${edClass}<br>` +
+            `<strong>Total population:</strong> ${totalPop}<br>` +
+            `<strong>Tree canopy cover %:</strong> ${canopyPct}%<br>` +
+            `<strong>Walk to nearest greenspace (m):</strong> ${walkM} m` +
+            `</div>`;
+
+          lyr.bindTooltip(html, { sticky: true, direction: 'top' });
+          lyr.bindPopup(html);
+
+          lyr.on('click', (e) => {
+            lyr.openPopup(e.latlng);
+          });
+
+          lyr.on('mouseover', () => {
+            if (typeof lyr.setStyle === 'function') {
+              lyr.setStyle({ color: baseColor, weight: 2.5, fillColor: baseColor, fillOpacity: 0.85 });
+            }
+          });
+          lyr.on('mouseout', () => {
+            if (typeof lyr.setStyle === 'function') {
+              lyr.setStyle({ color: baseColor, weight: 1, fillColor: baseColor, fillOpacity: 0.62 });
+            }
+          });
+        }
+      });
+
+      deprivationGroup.addLayer(layer);
+      ['edQ1Count', 'edQ2Count', 'edQ3Count', 'edQ4Count'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = counts[idx + 1];
+      });
+    }
+
+ 
+
+    async function loadCarbonRasterOverlay() {
+      if (rasterLoaded || typeof parseGeoraster === 'undefined' || typeof GeoRasterLayer === 'undefined') return;
       try {
-        const geojson = await fetchDeprivationGeoJson();
-        if (!geojson || !Array.isArray(geojson.features)) return null;
+        const res = await fetch('./data/AGC_20m_2m.tif');
+        if (!res.ok) return;
+        const arrayBuffer = await res.arrayBuffer();
+        const georaster = await parseGeoraster(arrayBuffer);
+        const min = georaster.mins?.[0] ?? 0;
+        const max = georaster.maxs?.[0] ?? 100;
+        const viridis = [
+          [68, 1, 84],
+          [59, 82, 139],
+          [33, 145, 140],
+          [94, 201, 98],
+          [253, 231, 37]
+        ];
 
-        updateDeprivationCounts(geojson.features);
-
-        const maxBucket = Math.round(Number(maxSliderPct) / 25);
-        deprivationGroup.clearLayers();
-        if (maxBucket <= 0) {
-          deprivationGeoJsonLayer = null;
-          return null;
-        }
-
-        const enrichedFeatures = geojson.features
-          .map((feat, idx) => {
-            const qNum = resolveDeprivationQuartile(feat, idx, geojson.features.length);
-            return {
-              ...feat,
-              properties: {
-                ...(feat.properties || {}),
-                _ed_q_num: qNum,
-                _ed_q_label: `Q${qNum}`
-              }
-            };
-          })
-          .filter((feat) => feat.properties._ed_q_num <= maxBucket);
-
-        deprivationGeoJsonLayer = L.geoJSON(
-          { ...geojson, features: enrichedFeatures },
-          {
-            renderer: canvasRenderer,
-            style: (feature) => getDeprivationStyle(feature, mode),
-            onEachFeature: (feature, layer) => {
-              const qLabel = feature.properties?._ed_q_label || '';
-              attachLazyPopup(feature, layer, `Environmental Deprivation (${qLabel})`);
-              layer.on({
-                pointerover: highlightDeprivationFeature,
-                pointerout: resetDeprivationHighlight
-              });
-            }
+        const rasterLayer = new GeoRasterLayer({
+          georaster,
+          opacity: 0.78,
+          resolution: 128,
+          pixelValuesToColorFn: (vals) => {
+            const v = vals[0];
+            if (v === null || v === undefined || Number.isNaN(v) || v <= 0) return null;
+            const norm = Math.max(0, Math.min(1, (v - min) / (max - min || 1)));
+            const idx = Math.min(viridis.length - 1, Math.floor(norm * (viridis.length - 1)));
+            const [r, g, b] = viridis[idx];
+            return `rgb(${r},${g},${b})`;
           }
-        );
+        });
 
-        deprivationGroup.addLayer(deprivationGeoJsonLayer);
-        return deprivationGeoJsonLayer;
+        carbonRasterGroup.addLayer(rasterLayer);
+        rasterLoaded = true;
+        const minEl = document.getElementById('carbonMin');
+        const midEl = document.getElementById('carbonMid');
+        const maxEl = document.getElementById('carbonMax');
+        if (minEl) minEl.textContent = min.toFixed(1);
+        if (midEl) midEl.textContent = ((min + max) / 2).toFixed(1);
+        if (maxEl) maxEl.textContent = max.toFixed(1);
       } catch (err) {
-        console.warn('Deprivation layer skipped:', err);
-        return null;
+        console.warn('Carbon raster skipped:', err);
       }
     }
 
     /* =====================================================================
-       4. PLANTING ZONES SLIDERS & TURF.JS INTERSECTION GENERATOR
-       Filters ED and Carbon quartiles progressively and intersects them.
+       3. PLANTING PLANNER SLIDERS, TURF.JS INTERSECTION & TAB SWITCHING
        ===================================================================== */
-    function formatSliderBadge(value, kind) {
-      if (value === 0) return 'No zones';
-      if (value === 100) return 'All zones';
-      return kind === 'ed' ? `Top ${value}% deprived` : `Lowest ${value}% carbon`;
+    function formatSliderLabel(pct) {
+      if (pct === 0) return { pctText: '0%', badge: 'No zones' };
+      if (pct === 25) return { pctText: '25%', badge: 'Top Q1 (25%)' };
+      if (pct === 50) return { pctText: '50%', badge: 'Q1–Q2 (50%)' };
+      if (pct === 75) return { pctText: '75%', badge: 'Q1–Q3 (75%)' };
+      return { pctText: 'All', badge: 'All Q1–Q4' };
     }
 
-    async function handleEdSliderChange(value) {
-      edFilterValue = Number(value);
-      document.getElementById('edSliderPct').textContent = `${edFilterValue}%`;
-      document.getElementById('edSliderBadge').textContent = formatSliderBadge(edFilterValue, 'ed');
-      await loadDeprivationOverlay('planting', edFilterValue);
-      if (edFilterValue > 0 && !map.hasLayer(deprivationGroup)) {
-        map.addLayer(deprivationGroup);
-      }
+    const edSlider = document.getElementById('edQuartileSlider');
+    const cSlider = document.getElementById('carbonQuartileSlider');
+    const densitySlider = document.getElementById('plotDensitySlider');
+
+    if (edSlider) {
+      edSlider.addEventListener('input', async () => {
+        const pct = Number(edSlider.value);
+        const { pctText, badge } = formatSliderLabel(pct);
+        document.getElementById('edSliderPct').textContent = pctText;
+        document.getElementById('edSliderBadge').textContent = badge;
+        try {
+          await loadDeprivationOverlay(pct);
+          if (pct > 0 && !map.hasLayer(deprivationGroup)) map.addLayer(deprivationGroup);
+          if (pct === 0 && map.hasLayer(deprivationGroup)) map.removeLayer(deprivationGroup);
+        } catch (err) {}
+      });
     }
 
-    async function handleCarbonSliderChange(value) {
-      carbonFilterValue = Number(value);
-      document.getElementById('carbonSliderPct').textContent = `${carbonFilterValue}%`;
-      document.getElementById('carbonSliderBadge').textContent = formatSliderBadge(carbonFilterValue, 'carbon');
-      await loadCarbonQuartilesOverlay(carbonFilterValue);
-      if (carbonFilterValue > 0 && !map.hasLayer(carbonQuartilesGroup)) {
-        map.addLayer(carbonQuartilesGroup);
-      }
+    if (cSlider) {
+      cSlider.addEventListener('input', async () => {
+        const pct = Number(cSlider.value);
+        const { pctText, badge } = formatSliderLabel(pct);
+        document.getElementById('carbonSliderPct').textContent = pctText;
+        document.getElementById('carbonSliderBadge').textContent = badge;
+        try {
+          await loadCarbonQuartilesOverlay(pct);
+          if (pct > 0 && !map.hasLayer(carbonQuartilesGroup)) map.addLayer(carbonQuartilesGroup);
+          if (pct === 0 && map.hasLayer(carbonQuartilesGroup)) map.removeLayer(carbonQuartilesGroup);
+        } catch (err) {}
+      });
     }
 
-    function generateProposedPlantingZones() {
-      const statusEl = document.getElementById('intersectionStatus');
-      proposedZonesGroup.clearLayers();
+    if (densitySlider) {
+      densitySlider.addEventListener('input', () => {
+        const val = Number(densitySlider.value);
+        document.getElementById('densityReadout').textContent = `${val}%`;
+        drawnPlantingGroup.eachLayer((layer) => {
+          if (!layer._plotMeta) return;
+          const stats = computePlotCarbonStats(layer, val);
+          layer._plotMeta = { ...layer._plotMeta, ...stats };
+          if (typeof layer.setStyle === 'function') {
+            layer.setStyle({ fillColor: getDensityFillColor(val) });
+          }
+        });
+        refreshSavedPlotsSummary();
+      });
+    }
 
-      if (typeof turf === 'undefined') {
-        statusEl.textContent = 'Turf.js library not loaded.';
-        return;
-      }
+    const genBtn = document.getElementById('generateZonesBtn');
+    if (genBtn) {
+      genBtn.addEventListener('click', async () => {
+        const statusEl = document.getElementById('intersectionStatus');
+        const edPct = Number(edSlider?.value || 0);
+        const cPct = Number(cSlider?.value || 0);
+        if (edPct === 0 && cPct === 0) {
+          statusEl.textContent = 'Set at least one slider above 0% first.';
+          return;
+        }
+        statusEl.textContent = 'Calculating overlapping priority zones...';
+        proposedZonesGroup.clearLayers();
 
-      const edFeatures = deprivationGeoJsonLayer ? deprivationGeoJsonLayer.toGeoJSON().features : [];
-      const carbFeatures = carbonQuartilesLayer ? carbonQuartilesLayer.toGeoJSON().features : [];
+        try {
+          const [edData, cData] = await Promise.all([
+            fetchDeprivationGeoJson(),
+            fetchCarbonQuartilesGeoJson()
+          ]);
+          const maxEdQ = Math.ceil(edPct / 25);
+          const maxCQ = Math.ceil(cPct / 25);
 
-      if (!edFeatures.length || !carbFeatures.length) {
-        statusEl.textContent = 'Move both sliders above 0% before clicking Generate.';
-        return;
-      }
+          const edFeatures = (edData.features || []).filter((f) => {
+            if (!isInsideEdinburghBounds(f)) return false;
+            const q = getEdQuartile(f.properties);
+            return maxEdQ > 0 && (!q || q <= maxEdQ);
+          });
+          const cFeatures = (cData.features || []).filter((f) => {
+            const q = getCarbonQuartile(f.properties);
+            return maxCQ > 0 && (!q || q <= maxCQ);
+          });
 
-      const intersections = [];
-      for (const eFeat of edFeatures) {
-        if (!eFeat?.geometry) continue;
-        const eBox = turf.bbox(eFeat);
-
-        for (const cFeat of carbFeatures) {
-          if (!cFeat?.geometry) continue;
-          const cBox = turf.bbox(cFeat);
-
-          if (eBox[0] > cBox[2] || eBox[2] < cBox[0] || eBox[1] > cBox[3] || eBox[3] < cBox[1]) {
-            continue;
+          const overlaps = [];
+          if (edFeatures.length && cFeatures.length && typeof turf !== 'undefined') {
+            edFeatures.forEach((edF) => {
+              cFeatures.forEach((cF) => {
+                try {
+                  const inter = turf.intersect(edF, cF);
+                  if (inter) overlaps.push(inter);
+                } catch (e) {}
+              });
+            });
+          } else {
+            overlaps.push(...(edFeatures.length ? edFeatures : cFeatures));
           }
 
-          try {
-            const inter = turf.intersect(eFeat, cFeat);
-            if (inter && inter.geometry) {
-              const areaHa = turf.area(inter) / 10000;
-              inter.properties = {
-                zone_code: eFeat.properties?.zone_code ?? 'N/A',
-                ed_quart: eFeat.properties?._ed_q_label ?? 'N/A',
-                fid: cFeat.properties?.fid ?? 'N/A',
-                site_name: cFeat.properties?.site_name ?? 'Unnamed Greenspace',
-                c_quart: cFeat.properties?._quartile_bucket ?? 'N/A',
-                overlap_area_ha: Number(areaHa.toFixed(3))
-              };
-              intersections.push(inter);
+          const overlapLayer = L.geoJSON({ type: 'FeatureCollection', features: overlaps }, {
+            renderer: canvasRenderer,
+            style: {
+              color: '#065f46',
+              weight: 2,
+              fillColor: '#10b981',
+              fillOpacity: 0.55
             }
-          } catch (err) {
-            // Skip invalid/self-intersecting polygon pairs
-          }
+          });
+          proposedZonesGroup.addLayer(overlapLayer);
+          if (!map.hasLayer(proposedZonesGroup)) map.addLayer(proposedZonesGroup);
+          statusEl.textContent = `Generated ${overlaps.length} priority planting zone(s).`;
+        } catch (err) {
+          statusEl.textContent = `Could not generate overlap: ${err.message}`;
         }
-      }
-
-      proposedZonesLayer = L.geoJSON(
-        { type: 'FeatureCollection', features: intersections },
-        {
-          renderer: canvasRenderer,
-          style: {
-            color: '#064e3b',
-            weight: 2.5,
-            fillColor: '#10b981',
-            fillOpacity: 0.55
-          },
-          onEachFeature: (feature, layer) => {
-            attachLazyPopup(feature, layer, 'Proposed Priority Planting Zone');
-          }
-        }
-      );
-
-      proposedZonesGroup.addLayer(proposedZonesLayer);
-      if (!map.hasLayer(proposedZonesGroup)) {
-        map.addLayer(proposedZonesGroup);
-      }
-      if (typeof proposedZonesLayer.bringToFront === 'function') {
-        proposedZonesLayer.bringToFront();
-      }
-
-      statusEl.textContent = `Generated ${intersections.length} priority intersection polygon(s).`;
-    }
-
-    document.getElementById('edQuartileSlider').addEventListener('input', (e) => {
-      handleEdSliderChange(e.target.value);
-    });
-
-    document.getElementById('carbonQuartileSlider').addEventListener('input', (e) => {
-      handleCarbonSliderChange(e.target.value);
-    });
-
-    document.getElementById('generateZonesBtn').addEventListener('click', () => {
-      generateProposedPlantingZones();
-    });
-
-    document.getElementById('plotDensitySlider').addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      document.getElementById('densityReadout').textContent =
-        val === 50 ? '50% (Default)' : `${val}%`;
-    });
-
-    /* =====================================================================
-       5. MODE SWITCHING & TAB NAVIGATION
-       Handles lazy overlay loading from the layer control, legend visibility
-       per mode, polygon & point drawing in Planting mode, and tab switching.
-       ===================================================================== */
-    map.on('overlayadd', async (e) => {
-      if (e.layer === carbonQuartilesGroup && carbonQuartilesGroup.getLayers().length === 0) {
-        await loadCarbonQuartilesOverlay(currentMode === 'planting' ? carbonFilterValue : 100);
-      } else if (e.layer === carbonRasterGroup && carbonRasterGroup.getLayers().length === 0) {
-        await loadCarbonRasterOverlay();
-      } else if (e.layer === deprivationGroup && deprivationGroup.getLayers().length === 0) {
-        await loadDeprivationOverlay(currentMode, currentMode === 'planting' ? edFilterValue : 100);
-      }
-    });
-
-    function updateLegendsForMode(mode) {
-      const carbonLegend = document.getElementById('carbonLegend');
-      const deprivationLegend = document.getElementById('deprivationLegend');
-      const plantingPanel = document.getElementById('plantingPlannerPanel');
-
-      carbonLegend.style.display = mode === 'carbon' ? 'block' : 'none';
-      deprivationLegend.style.display = mode === 'deprivation' ? 'block' : 'none';
-      plantingPanel.classList.toggle('active', mode === 'planting');
-    }
-
-    function setDrawControlEnabled(enabled) {
-      if (!drawControl) return;
-      if (enabled) {
-        drawControl.addTo(map);
-      } else {
-        map.removeControl(drawControl);
-      }
+      });
     }
 
     async function applyMapMode(mode) {
-      currentMode = mode;
-      updateLegendsForMode(mode);
-      setDrawControlEnabled(mode === 'planting');
+      const carbonLegend = document.getElementById('carbonLegend');
+      const depLegend = document.getElementById('deprivationLegend');
+      const plantingPanel = document.getElementById('plantingPlannerPanel');
 
-      map.removeLayer(carbonQuartilesGroup);
-      map.removeLayer(carbonRasterGroup);
-      map.removeLayer(deprivationGroup);
-      map.removeLayer(proposedZonesGroup);
+      carbonLegend.style.display = mode === 'carbon' ? 'block' : 'none';
+      depLegend.style.display = mode === 'deprivation' ? 'block' : 'none';
+      plantingPanel.classList.toggle('active', mode === 'planting');
+
+      if (drawControl) {
+        if (mode === 'planting') {
+          map.addControl(drawControl);
+        } else {
+          map.removeControl(drawControl);
+        }
+      }
 
       if (mode === 'carbon') {
-        await loadCarbonRasterOverlay();
+        map.removeLayer(deprivationGroup);
+        map.removeLayer(proposedZonesGroup);
         await loadCarbonQuartilesOverlay(100);
-        map.addLayer(carbonRasterGroup);
-        map.addLayer(carbonQuartilesGroup);
+        if (!map.hasLayer(carbonQuartilesGroup)) map.addLayer(carbonQuartilesGroup);
+        await loadCarbonRasterOverlay();
+        if (!map.hasLayer(carbonRasterGroup)) map.addLayer(carbonRasterGroup);
       } else if (mode === 'deprivation') {
-        await loadDeprivationOverlay('deprivation', 100);
-        map.addLayer(deprivationGroup);
+        map.removeLayer(carbonQuartilesGroup);
+        map.removeLayer(carbonRasterGroup);
+        map.removeLayer(proposedZonesGroup);
+        await loadDeprivationOverlay(100);
+        if (!map.hasLayer(deprivationGroup)) map.addLayer(deprivationGroup);
       } else if (mode === 'planting') {
-        await Promise.all([fetchDeprivationGeoJson(), fetchCarbonQuartilesGeoJson()]);
-        await loadDeprivationOverlay('planting', edFilterValue);
-        await loadCarbonQuartilesOverlay(carbonFilterValue);
-        if (edFilterValue > 0) map.addLayer(deprivationGroup);
-        if (carbonFilterValue > 0) map.addLayer(carbonQuartilesGroup);
-        if (proposedZonesGroup.getLayers().length > 0) map.addLayer(proposedZonesGroup);
+        map.removeLayer(carbonRasterGroup);
+        const edPct = Number(edSlider?.value || 0);
+        const cPct = Number(cSlider?.value || 0);
+        if (edPct > 0) {
+          await loadDeprivationOverlay(edPct);
+          if (!map.hasLayer(deprivationGroup)) map.addLayer(deprivationGroup);
+        } else {
+          map.removeLayer(deprivationGroup);
+        }
+
+        if (mode !== 'deprivation') {
+  depLegend.style.display = 'none';
+  if (mode !== 'planting' || Number(edSlider?.value || 0) === 0) {
+    map.removeLayer(deprivationGroup);
+  }
+}
+        if (cPct > 0) {
+          await loadCarbonQuartilesOverlay(cPct);
+          if (!map.hasLayer(carbonQuartilesGroup)) map.addLayer(carbonQuartilesGroup);
+        } else {
+          map.removeLayer(carbonQuartilesGroup);
+        }
       }
     }
 
@@ -1631,64 +1560,105 @@
       if (tabName === 'home') {
         homeView.classList.add('active');
         mapWorkspace.classList.remove('active');
-        currentMode = 'home';
+        setTimeout(() => {
+          homePreviewMaps.forEach((m) => m.invalidateSize());
+        }, 60);
         return;
       }
 
       homeView.classList.remove('active');
       mapWorkspace.classList.add('active');
-      map.invalidateSize();
+      setTimeout(() => map.invalidateSize(), 60);
       await applyMapMode(tabName);
     }
+
+    /* =====================================================================
+       4. HOME PAGE MINI-MAP PREVIEWS
+       Renders zoomed-out Edinburgh Proposed Planting Zones preview at the top
+       and Carbon Stock / Environmental Deprivation quartile previews below.
+       ===================================================================== */
+    const homePreviewMaps = [];
+
+    async function initHomePreviewMaps() {
+      const baseOpts = {
+        zoomControl: false,
+        attributionControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false
+      };
+
+      const plantingEl = document.getElementById('homePreviewPlanting');
+      const carbonEl = document.getElementById('homePreviewCarbon');
+      const depEl = document.getElementById('homePreviewDeprivation');
+      if (!plantingEl || !carbonEl || !depEl) return;
+
+      // 1. Zoomed-out Edinburgh Proposed Planting Zones preview
+      const pMap = L.map(plantingEl, { ...baseOpts, center: [55.945, -3.21], zoom: 10.5 });
+      L.tileLayer(CARTO_TILE_URL, { subdomains: 'abcd' }).addTo(pMap);
+      homePreviewMaps.push(pMap);
+
+      L.polygon([
+        [55.933, -3.285],
+        [55.937, -3.264],
+        [55.926, -3.259],
+        [55.923, -3.280]
+      ], { color: '#065f46', weight: 2, fillColor: '#10b981', fillOpacity: 0.45 }).addTo(pMap);
+
+      L.polygon([
+        [55.959, -3.146],
+        [55.964, -3.124],
+        [55.953, -3.119],
+        [55.950, -3.141]
+      ], { color: '#14532d', weight: 2, fillColor: '#34d399', fillOpacity: 0.55 }).addTo(pMap);
+
+      L.circleMarker([55.930, -3.272], {
+        radius: 5,
+        color: '#ffffff',
+        weight: 1.5,
+        fillColor: '#2563eb',
+        fillOpacity: 1
+      }).addTo(pMap);
+
+      // 2. Carbon Stock mini-map preview
+      const cMap = L.map(carbonEl, { ...baseOpts, center: [55.948, -3.20], zoom: 11 });
+      L.tileLayer(CARTO_TILE_URL, { subdomains: 'abcd' }).addTo(cMap);
+      homePreviewMaps.push(cMap);
+      try {
+        const cData = await fetchCarbonQuartilesGeoJson();
+        const cColors = { 1: '#440154', 2: '#31688e', 3: '#35b779', 4: '#fde725' };
+        L.geoJSON(cData, {
+          renderer: canvasRenderer,
+          style: (f) => {
+            const q = getCarbonQuartile(f.properties) || 2;
+            return { color: cColors[q], weight: 0.8, fillColor: cColors[q], fillOpacity: 0.65 };
+          }
+        }).addTo(cMap);
+      } catch (e) {}
+
+      // 3. Environmental Deprivation mini-map preview
+      const dMap = L.map(depEl, { ...baseOpts, center: [55.948, -3.20], zoom: 11 });
+      L.tileLayer(CARTO_TILE_URL, { subdomains: 'abcd' }).addTo(dMap);
+      homePreviewMaps.push(dMap);
+      try {
+        const dData = await fetchDeprivationGeoJson();
+        const dColors = { 1: '#7f1d1d', 2: '#dc2626', 3: '#f97316', 4: '#fde047' };
+        L.geoJSON(dData, {
+          renderer: canvasRenderer,
+          filter: (f) => isInsideEdinburghBounds(f),
+          style: (f) => {
+            const q = getEdQuartile(f.properties) || 1;
+            return { color: dColors[q], weight: 0.8, fillColor: dColors[q], fillOpacity: 0.65 };
+          }
+        }).addTo(dMap);
+      } catch (e) {}
+    }
+
+    initHomePreviewMaps();
   </script>
 </body>
 </html>
-
-let carbonQuartilesCache = null;
-let deprivationCache = null;
-
-async function fetchGeoJsonWithFallback(apiPath, fallbackPath) {
-  const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
-  try {
-    const res = await fetch(`${base}${apiPath}`);
-    if (res.ok) {
-      return await res.json();
-    }
-  } catch (err) {
-    console.warn(`Live API ${apiPath} unavailable, using ${fallbackPath}:`, err);
-  }
-
-  const fallbackRes = await fetch(fallbackPath);
-  if (!fallbackRes.ok) {
-    throw new Error(`Failed to load ${apiPath} or ${fallbackPath}`);
-  }
-  return await fallbackRes.json();
-}
-
-async function fetchCarbonQuartilesGeoJson() {
-  if (carbonQuartilesCache) return carbonQuartilesCache;
-  const raw = await fetchGeoJsonWithFallback(
-    '/api/carbon-quartiles',
-    './data/carbon_quartiles.json'
-  );
-  carbonQuartilesCache =
-    typeof normalizeGeoJsonTo4326 === 'function'
-      ? normalizeGeoJsonTo4326(raw)
-      : raw;
-  return carbonQuartilesCache;
-}
-
-async function fetchDeprivationGeoJson() {
-  if (deprivationCache) return deprivationCache;
-  const raw = await fetchGeoJsonWithFallback(
-    '/api/ed-quartiles',
-    './data/ed_quartiles.json'
-  );
-  deprivationCache =
-    typeof normalizeGeoJsonTo4326 === 'function'
-      ? normalizeGeoJsonTo4326(raw)
-      : raw;
-  return deprivationCache;
-}
 
       
